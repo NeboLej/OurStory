@@ -128,6 +128,15 @@ enum L10n {
     static var friends: String { str("friends") }
     static var calendar: String { str("calendar") }
     static var search: String { str("search") }
+    static var memories: String { str("memories") }
+    static var memoriesIntro: String { str("memoriesIntro") }
+    static var memoriesOnThisDayInPastYears: String { str("memoriesOnThisDayInPastYears") }
+    static var memoriesMonthAgo: String { str("memoriesMonthAgo") }
+    static var memoriesThisMonth: String { str("memoriesThisMonth") }
+    static var memoriesFromArchive: String { str("memoriesFromArchive") }
+    static var memoriesEmpty: String { str("memoriesEmpty") }
+    static var memoriesEmptyHint: String { str("memoriesEmptyHint") }
+    static var memoriesFooter: String { str("memoriesFooter") }
     
     // MARK: - Notes
     

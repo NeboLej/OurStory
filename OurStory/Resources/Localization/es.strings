@@ -1,3 +1,14 @@
+// Memories
+"memories" = "Recuerdos";
+"memoriesIntro" = "Algunas historias a las que volver hoy.";
+"memoriesMonthAgo" = "Hace un mes";
+"memoriesOnThisDayInPastYears" = "Un día como hoy";
+"memoriesThisMonth" = "Este mes, hace años";
+"memoriesFromArchive" = "Del archivo";
+"memoriesEmpty" = "Por ahora, todo está en calma";
+"memoriesEmptyHint" = "Los días pasados y las historias que guardes aparecerán aquí.";
+"memoriesFooter" = "Cada día, un nuevo encuentro con tus historias.";
+
 // Common
 "save" = "GUARDAR";
 "cancel" = "CANCELAR";

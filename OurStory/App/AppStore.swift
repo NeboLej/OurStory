@@ -256,6 +256,8 @@ final class AppStore: AppStoreProtocol {
             analyticEvent(AppEvent.calendarOpened)
         case .toSearch:
             appCoordinator.navigate(to: .search)
+        case .toMemories:
+            appCoordinator.navigate(to: .memories)
         case .toHelpListScreen:
             appCoordinator.navigate(to: .helpList)
             analyticEvent(AppEvent.helpOpened)

@@ -1,3 +1,14 @@
+// Memories
+"memories" = "Memories";
+"memoriesIntro" = "A few stories to return to today.";
+"memoriesMonthAgo" = "A month ago";
+"memoriesOnThisDayInPastYears" = "On this day";
+"memoriesThisMonth" = "This month, years ago";
+"memoriesFromArchive" = "From the archive";
+"memoriesEmpty" = "A quiet space for now";
+"memoriesEmptyHint" = "Past days and the stories you save will find their way here.";
+"memoriesFooter" = "A fresh encounter with your stories each day.";
+
 // Common
 "save" = "SAVE";
 "cancel" = "CANCEL";

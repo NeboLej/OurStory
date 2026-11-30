@@ -33,6 +33,7 @@ enum NavigateAction {
     case toLogs
     case toCalendar
     case toSearch
+    case toMemories
     case toHelpListScreen
     case toNotificationSettings
     case toCloudBackups
