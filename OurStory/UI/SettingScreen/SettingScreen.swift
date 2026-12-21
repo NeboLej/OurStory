@@ -324,5 +324,6 @@ struct SettingScreen: View {
 #Preview {
     NavigationStack {
         ScreenBuilder.previewBuilder.getScreen(type: .setting)
+            .environment(ThemeManager.shared)
     }
 }
