@@ -20,7 +20,7 @@ struct OurStoryApp: App {
     @State private var localeManager = LocaleManager.shared
     
     init() {
-        #if DEBUG
+        #if DEBUG && targetEnvironment(simulator)
         PromoDataSeeder.seedIfRequested()
         #endif
         let repositoryFactory: RepositoryFactoryProtocol = RepositoryFactory()

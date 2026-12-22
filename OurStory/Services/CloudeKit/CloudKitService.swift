@@ -53,6 +53,10 @@ final class CloudKitService {
     // MARK: - iCloud Availability
     
     func checkiCloudAvailability() async -> Bool {
+        #if targetEnvironment(simulator)
+        // Simulator databases can contain promo data and must never sync with a real account.
+        return false
+        #else
         do {
             let status = try await container.accountStatus()
             return status == .available
@@ -60,6 +64,7 @@ final class CloudKitService {
             Logger.log("iCloud account check failed: \(error)", location: .cloudKit, event: .error(error))
             return false
         }
+        #endif
     }
     
     // MARK: - Zone Setup

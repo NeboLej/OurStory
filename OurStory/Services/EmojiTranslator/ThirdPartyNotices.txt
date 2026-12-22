@@ -1,0 +1,5 @@
+Emoji annotation data: Unicode CLDR 48 © 1991–2025 Unicode, Inc., Unicode License v3. See Unicode-License.txt and https://github.com/unicode-org/cldr/tree/release-48/common/annotations.
+
+Word forms: derived from OpenCorpora dictionary 0.92 revision 417150, https://opencorpora.org/, distributed in pymorphy3-dicts-ru 2.4.417150.4580142, https://pypi.org/project/pymorphy3-dicts-ru/. The derived word-form index is distributed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Changes: selected CLDR annotation terms, generated dictionary forms, normalized case and ё, and indexed forms.
+
+English word forms: generated using LemmInflect 0.2.4, Copyright (C) 2019 Brad Jascob, MIT license; see LemmInflect-License.txt and https://github.com/bjascob/LemmInflect. LemmInflect incorporates data from the SPECIALIST NLP Tools 2019 release, developed by the National Library of Medicine, National Institutes of Health. English emoji annotations are from CLDR 48 as above.

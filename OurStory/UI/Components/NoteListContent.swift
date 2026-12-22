@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct NoteListContent: View {
-    
     @State var store: NoteListScreenStore
     @Binding var isShowFriendsList: Bool
     @State private var isShowNewFriend = false
@@ -351,15 +350,15 @@ struct NoteListContent: View {
 
 #Preview {
     NavigationStack {
-//        ScreenBuilder.previewBuilder.getScreen(type: .home)
-//        ScreenBuilder.previewBuilder.getScreen(type: .notes(title: "ffff1", notes: tmpNotes, isShowFriendsList: .init(get: { true }, set: { _ in
-//            
-//        })))
+        //        ScreenBuilder.previewBuilder.getScreen(type: .home)
+        //        ScreenBuilder.previewBuilder.getScreen(type: .notes(title: "ffff1", notes: tmpNotes, isShowFriendsList: .init(get: { true }, set: { _ in
+        //
+        //        })))
         
         ScrollView {
             ScreenBuilder.previewBuilder.getComponent(type: .notesList(filter: .byDate(BaseDate(date: .now)), isShowDate: true, isShowFriendsList: .constant(true)))
         }
-
+        
     }
-
+    
 }

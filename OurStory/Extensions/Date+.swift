@@ -23,6 +23,14 @@ extension Date {
         return formatter.string(from: self)
     }
     
+    func toReadable1() -> String {
+        let formatter = DateFormatter()
+        formatter.locale = L10n.language.locale
+        formatter.dateFormat = "d MMMM yyyy"
+        
+        return formatter.string(from: self)
+    }
+    
     func toMonthYearDate() -> String {
         let formatter = DateFormatter()
         formatter.locale = L10n.language.locale

@@ -5,7 +5,7 @@
 //  TEMPORARY: seeds demo data for App Store screenshots. Remove after use.
 //
 
-#if DEBUG
+#if DEBUG && targetEnvironment(simulator)
 import Foundation
 import GRDB
 

@@ -138,6 +138,8 @@ struct HomeScreen: View {
                     store.send(.toCalendar)
                 } onSearch: {
                     store.send(.toSearch)
+                } onMemories: {
+                    store.send(.toMemories)
                 } onNewNote: {
                     store.send(.createNewNote)
                 }

@@ -76,10 +76,10 @@ struct Note: Identifiable, Equatable, Hashable {
     }
     
     static let tmpNotes = [
-        Note(id: UUID(), title: "ndfsfd", date: Date(), text: "выоатл ыывот аоыва ываи оываорыв ивыл оатыв иаоывр авдыла ытва ", friends: [], owner: Friend(name: "Вася", color: "44fd21")),
+        Note(id: UUID(), title: "Бегал марафон", date: Date(), text: "Сегодня проснулся утром и поехал на ежегодный марафон. Прибежал восьмым. Мне вручили медаль за учпстие. Доволбный поехал домой. Завтара ноги отвалятся", friends: [], owner: Friend(name: "Вася", color: "44fd21")),
         
-        Note(id: UUID(), title: "Заголовок присутствует", date: Date().getOffsetDate(-3), text: "выоатл ыывот аоыва ываи оываорыв ивыл оатыв иаоывр авдыла ытва ", friends: [Friend(name: "Вася", color: "44fd21")], owner: nil),
+        Note(id: UUID(), title: "Заголовок присутствует", date: Date().getOffsetDate(-3), text: "Делали с саней суши. Получилось очень вкусно. Угостили всех на улице. Наелся весь город. Саня умер от переедания", friends: [Friend(name: "Вася", color: "44fd21")], owner: nil),
         
-        Note(id: UUID(), title: nil, date: Date().getOffsetDate(-5), text: "выоатл ыывот аоыва ываи оываорыв ивыл оатыв иаоывр авдыла ытва ", friends: [], owner: nil)
+        Note(id: UUID(), title: nil, date: Date().getOffsetDate(-5), text: "Выучил немецкий язык за 16 часов. Было не так сложно как говорила моя учительница. Оказалось нужно всего лишь запоминать слова и учить грамматику. Теперь я идеально говорю на немецком, думаю написать книгу.", friends: [], owner: nil)
     ]
 }

@@ -12,6 +12,7 @@ extension CloudKitService {
     // MARK: - Upload Profile
     
     func uploadProfile() async throws {
+        #if !targetEnvironment(simulator)
         let userDefaults = UserDefaultsManager()
         let user = userDefaults.getCurrentUser()
         
@@ -29,6 +30,7 @@ extension CloudKitService {
         
         try await batchSave(records: [record])
         Logger.log("Uploaded profile", location: .cloudKit, event: .success)
+        #endif
     }
     
     // MARK: - Upload Users
