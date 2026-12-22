@@ -15,8 +15,15 @@ final class MemoriesScreenStore: BaseStore {
     var state: MemoriesScreenState {
         MemoriesScreenState(memories: memories())
     }
+    
+    func send(_ action: MemoriesScreenAction) {
+        switch action {
+        case .openNotesByDate(let date):
+            appStore.send(.toNotesList(title: date.toReadable1(), filter: .byDate(BaseDate(date: date))))
+        }
+    }
 
-    func memories(on date: Date = .now) -> [Memory] {
+    private func memories(on date: Date = .now) -> [Memory] {
         let calendar = Calendar.current
         let periods: [(MemoryPeriod, Calendar.Component, Int)] = [
             (.week, .day, -7),
@@ -52,7 +59,7 @@ final class MemoriesScreenStore: BaseStore {
         let selected = result.compactMap { period, notes -> (MemoryPeriod, Note)? in
             guard let note = notes.max(by: isLowerPriority) else { return nil }
             return (period, note)
-        }.sorted { $0.0.priority < $1.0.priority }
+        }.sorted { $0.0.priority > $1.0.priority }
 
         var updatedCache: [MemoryPeriod: CachedMemory] = [:]
         let memories = selected.map { period, note in
@@ -66,8 +73,12 @@ final class MemoriesScreenStore: BaseStore {
             return memory
         }
         cachedMemories = updatedCache
+        
+        if memories.isEmpty {
+            appStore.send(.memoryEmptyEvent)
+        }
+        
         return memories
-//        return getTmpMock()
     }
 
     private func isLowerPriority(_ lhs: Note, _ rhs: Note) -> Bool {
@@ -128,64 +139,5 @@ final class MemoriesScreenStore: BaseStore {
             ?? sentence.endIndex
         let fragment = sentence[..<boundary].trimmingCharacters(in: .whitespacesAndNewlines)
         return fragment + "…"
-    }
-
-    func send(_ action: MemoriesScreenAction) {
-        switch action {
-        case .refresh: break
-        case .openNotesByDate(let date):
-            appStore.send(.toNotesList(title: date.toReadable1(), filter: .byDate(BaseDate(date: date))))
-        }
-    }
-    
-    let calendar = Calendar.current
-    let date = Date.now
-    func getTmpMock() -> [Memory] {
-        [
-            Memory(
-                period: .sixMonths,
-                note: Note(
-                    title: "Особенный день",
-                    date: calendar.date(byAdding: .month, value: -6, to: date) ?? date,
-                    text: "Провели весь день вместе и сделали много фотографий jasd jasnd knaskjd jasndjk ansdj ajsdn asbdhas bdhasdkjnas dbahsb dahbsd hasdnjsa ndjhasbd habshjd ajksdn asbdh abjhdaksnd jsdajhsb dajsndkj asdjna kjsdajsn dhabshjd akjsdn ajsnda shjbd ajnsd kjan asn djnals dasbd jhabskjdb ahsdb aksbdj abskdka sydbausb dilausd nasdu   sanjd adjnaskjd janskdjn asjdn ahsdba sbdhasj da msdl dlkamsd jnasd kjnskd nakjsdn hbdja bsda jksdlals mdn jdah nsd.",
-                    friends: [],//[Friend.mock[0], Friend.mock[1], Friend.mock[2]],
-                    owner: Friend.mock.first!
-                ),
-                gameCase: .fragment("сделали много фотографий")
-            ),
-            
-        Memory(
-            period: .week,
-            note: Note(
-                title: "Прогулка в парке",
-                date: calendar.date(byAdding: .day, value: -7, to: date) ?? date,
-                text: "Гуляли в парке, пили кофе и обсуждали планы на лето.",
-                friends: [Friend.mock.first!]
-            ),
-            gameCase: .emojiStory("😇😔☸️\n💔⛎💙🏒🥋\n🛝")
-        ),
-//        Memory(
-//            period: .month,
-//            note: Note(
-//                title: "Вечер с друзьями",
-//                date: calendar.date(byAdding: .month, value: -1, to: date) ?? date,
-//                text: "Собрались вместе, приготовили ужин и играли в настольные игры.",
-//                friends: []
-//            ),
-//            gameCase: .emojiStory("")
-//            
-//        ),
-        Memory(
-            period: .threeMonths,
-            note: Note(
-                title: "Поездка за город",
-                date: calendar.date(byAdding: .month, value: -3, to: date) ?? date,
-                text: "Устроили небольшое путешествие и встретили закат у озера. Потом было безумие",
-                friends: []
-            ),
-            gameCase: .fragment("Потом было безумие")
-        ),
-
-        ]
     }
 }

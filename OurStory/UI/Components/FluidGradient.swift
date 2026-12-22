@@ -4,9 +4,6 @@
 //
 //  Created by Nebo on 22.12.2026.
 //
-
-import SwiftUI
-
 import SwiftUI
 
 struct FluidGradient: View {
@@ -62,53 +59,3 @@ struct FluidGradient: View {
         }
     }
 }
-
-
-//
-//struct FluidGradient: View {
-//    let color: Color
-//    var intensity: Double = 0.75
-//    
-//    @State private var animate = false
-//    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-//    
-//    var body: some View {
-//        GeometryReader { geometry in
-//            let width = geometry.size.width
-//            let height = geometry.size.height
-//            
-//            ZStack {
-//                Color.backgroundFill
-//                
-//                Ellipse()
-//                    .fill(
-//                        RadialGradient(
-//                            stops: [.init(color: color.opacity(intensity), location: 0),
-//                                    .init(color: color.opacity(intensity * 0.7), location: 0.35),
-//                                    .init(color: color.opacity(intensity * 0.25), location: 0.7),
-//                                    .init(color: color.opacity(0), location: 1)],
-//                            center: .center,
-//                            startRadius: 0,
-//                            endRadius: width * 0.85
-//                        )
-//                    )
-//                    .frame(width: width * 1.7, height: width * 1.7)
-//                    .scaleEffect(x: animate ? 1.12 : 1,
-//                                 y: animate ? 1.05 : 0.9)
-//                    .position(x: width * (animate ? 0.57 : 0.43),
-//                              y: height * (animate ? 0.38 : 0.31))
-//                    .opacity(animate ? 1 : 0.85)
-//            }
-//            .clipped()
-//        }
-//        .ignoresSafeArea()
-//        .allowsHitTesting(false)
-//        .onAppear {
-//            guard !reduceMotion else { return }
-//            
-//            withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) {
-//                animate = true
-//            }
-//        }
-//    }
-//}

@@ -1,19 +1,30 @@
 // Memories
+"memoriesPastSilent" = "The past is quiet today";
+"memoriesEmptyQuestion" = "How about making today a day worth remembering?";
+"memoriesSkip" = "Skip";
+"memoriesTodayHeading" = "There's something to remember today";
+"memoriesRecorded" = "It's good that we wrote it down";
+"memoriesAuthor" = "Author:";
+"memoriesFriends" = "Friends:";
+"memoriesRecallDay" = "Remember this day";
+"memoriesNext" = "Next";
+"memoriesOpenStory" = "Open story";
+"memoriesEmojiQuestion" = "Can you guess the story hidden here?";
+"memoriesFragmentQuestion" = "Do you remember what happened then?";
+"memoriesWeekAgo" = "A week ago";
+"memoriesTwoMonthsAgo" = "2 months ago";
+"memoriesThreeMonthsAgo" = "3 months ago";
+"memoriesSixMonthsAgo" = "Six months ago";
+"memoriesYearsAgo.one" = "%lld year ago";
+"memoriesYearsAgo.few" = "%lld years ago";
+"memoriesYearsAgo.other" = "%lld years ago";
 "memories" = "Memories";
-"memoriesIntro" = "A few stories to return to today.";
 "memoriesMonthAgo" = "A month ago";
-"memoriesOnThisDayInPastYears" = "On this day";
-"memoriesThisMonth" = "This month, years ago";
-"memoriesFromArchive" = "From the archive";
-"memoriesEmpty" = "A quiet space for now";
-"memoriesEmptyHint" = "Past days and the stories you save will find their way here.";
-"memoriesFooter" = "A fresh encounter with your stories each day.";
 
 // Common
 "save" = "SAVE";
 "cancel" = "CANCEL";
 "edit" = "EDIT";
-"delete" = "Delete";
 "close" = "CLOSE";
 "continueAction" = "CONTINUE";
 
@@ -29,7 +40,6 @@
 "settings" = "Settings";
 "languageLabel" = "Language";
 "notifications" = "Notifications";
-"icloudSync" = "iCloud Sync";
 "help" = "Help";
 "logs" = "Logs";
 "theme" = "Theme";

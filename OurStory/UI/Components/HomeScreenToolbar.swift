@@ -47,8 +47,8 @@ struct HomeScreenToolbar: View {
                 HStack(alignment: .bottom, spacing: 12) {
                     munuItem(.friends, action: onFriends)
                     munuItem(.calendar, action: onCalendar)
-                    munuItem(.search, action: onSearch)
                     munuItem(.memories, action: onMemories)
+                    munuItem(.search, action: onSearch)
                 }
                 .padding(.horizontal, 20)
                 .glassEffect()

@@ -25,6 +25,8 @@ enum AppEvent: AnalyticsEvent {
     case noteSyncFailed
     case calendarOpened
     case helpOpened
+    case memoryOpened
+    case memoryEmpty
 
     var name: String {
         switch self {
@@ -35,6 +37,8 @@ enum AppEvent: AnalyticsEvent {
         case .noteSyncFailed: "note_sync_failed"
         case .calendarOpened: "calendar_opened"
         case .helpOpened: "help_opened"
+        case .memoryOpened: "memory_opened"
+        case .memoryEmpty: "memory_empty"
         }
     }
     

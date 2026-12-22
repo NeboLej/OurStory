@@ -30,11 +30,11 @@ struct MemoriesScreen: View {
                                 currentIndex: currentMemoryIndex)
                 .padding(.horizontal, 32)
                 
-                Text("Прошлое сегодня молчит")
+                Text(L10n.memoriesPastSilent)
                     .foregroundStyle(.textMulticolor)
                     .font(.mySemiBoldItalic(size: 20))
                     .padding(12)
-                Text("Как насчёт прожить этот день так, чтобы было что вспомнить?")
+                Text(L10n.memoriesEmptyQuestion)
                     .foregroundStyle(.textMulticolor)
                     .font(.myRegular(size: 16))
                     .multilineTextAlignment(.center)
@@ -57,7 +57,7 @@ struct MemoriesScreen: View {
                     }
                 } label: {
                     HStack {
-                        Text("Пропустить")
+                        Text(L10n.memoriesSkip)
                             .foregroundStyle(.myPrimatyMulticolor)
                             .font(.myRegular(size: 13))
                         Image(systemName: "chevron.right")
@@ -74,7 +74,7 @@ struct MemoriesScreen: View {
                 isShowGameSatate = false
             }
         }
-        .navigationTitle("Воспоминания")
+        .navigationTitle(L10n.memories)
         .navigationBarTitleDisplayMode(.inline)
     }
     
@@ -90,7 +90,7 @@ struct MemoriesScreen: View {
                 .frame(height: 100)
                 .padding(.horizontal, 32)
                 
-                Text("Сегодня есть что вспомнить")
+                Text(L10n.memoriesTodayHeading)
                     .font(.mySemiBold(size: 22))
                     .foregroundStyle(.textMulticolor)
                     .padding(.bottom, 42)
@@ -117,7 +117,7 @@ struct MemoriesScreen: View {
         .background {
             VStack {
                 Spacer()
-                Text("Хорошо, что мы это записали")
+                Text(L10n.memoriesRecorded)
                     .font(.mySemiBoldItalic(size: 16))
                     .foregroundStyle(.myPrimatyMulticolor)
                     .padding(.bottom, 16)
@@ -154,7 +154,7 @@ struct MemoriesScreen: View {
                     .foregroundStyle(.textMulticolor)
                     .lineLimit(2)
                     .padding(.top, 6)
-
+                
             }
             Spacer()
             Image(systemName: "chevron.right")
@@ -216,7 +216,7 @@ struct MemoriesScreen: View {
                 .padding(.top, 6)
             
             if isShowFullStory {
-
+                
                 switch memory.gameCase {
                 case .emojiStory(let string):
                     Text(string)
@@ -241,7 +241,7 @@ struct MemoriesScreen: View {
                     .fill(Color(hex: owner.color))
                     .frame(height: 16)
                 Group {
-                    Text("Автор:")
+                    Text(L10n.memoriesAuthor)
                     Text(owner.name)
                 }
                 .font(.myMedium(size: 16))
@@ -251,7 +251,7 @@ struct MemoriesScreen: View {
         } else if !note.friends.isEmpty {
             HStack {
                 Group {
-                    Text("Друзья:")
+                    Text(L10n.memoriesFriends)
                     Text(note.friends.map { $0.name }.joined(separator: ", "))
                 }
                 .font(.myMedium(size: 16))
@@ -300,12 +300,11 @@ struct MemoriesScreen: View {
     private func footer() -> some View {
         VStack {
             if isShowFullStory {
-                
                 Button {
                     store.send(.openNotesByDate(store.state.memories[currentMemoryIndex].note.date))
                 } label: {
                     HStack {
-                        Text("Вспомнить этот день")
+                        Text(L10n.memoriesRecallDay)
                             .font(.myMedium(size: 14))
                             .foregroundStyle(.myPrimatyMulticolor)
                         Image(systemName: "chevron.right")
@@ -331,7 +330,7 @@ struct MemoriesScreen: View {
                     isShowFullStory.toggle()
                 }
             } label: {
-                Text(isShowFullStory ? "Далее" : "Открыть историю")
+                Text(isShowFullStory ? L10n.memoriesNext : L10n.memoriesOpenStory)
                     .foregroundStyle(.titleDark)
                     .font(.myMedium(size: 16))
                     .frame(maxWidth: .infinity)
@@ -350,7 +349,7 @@ struct MemoriesScreen: View {
                 .font(.myRegular(size: 24))
                 .padding(.top, 32)
             Spacer()
-            Text("Поймешь, что за история тут зашифрована?")
+            Text(L10n.memoriesEmojiQuestion)
                 .font(.myMedium(size: 16))
                 .foregroundStyle(.textMulticolor.opacity(0.8))
                 .multilineTextAlignment(.center)
@@ -361,7 +360,7 @@ struct MemoriesScreen: View {
                 .font(.mySemiBoldItalic(size: 22))
                 .padding(.top, 32)
             Spacer()
-            Text("Помнишь, что тогда случилось?")
+            Text(L10n.memoriesFragmentQuestion)
                 .font(.myMedium(size: 16))
                 .foregroundStyle(.textMulticolor.opacity(0.8))
                 .multilineTextAlignment(.center)

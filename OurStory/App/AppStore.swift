@@ -203,6 +203,8 @@ final class AppStore: AppStoreProtocol {
         case .editProfile(name: let name, color: let color):
             user = userDefaultsManager.editUser(name: name, color: color)
             createWelcomeMessageIfNeeded()
+        case .memoryEmptyEvent:
+            analyticEvent(AppEvent.memoryEmpty)
         }
     }
     
@@ -258,6 +260,7 @@ final class AppStore: AppStoreProtocol {
             appCoordinator.navigate(to: .search)
         case .toMemories:
             appCoordinator.navigate(to: .memories)
+            analyticEvent(AppEvent.memoryOpened)
         case .toHelpListScreen:
             appCoordinator.navigate(to: .helpList)
             analyticEvent(AppEvent.helpOpened)

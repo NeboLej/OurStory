@@ -1,19 +1,31 @@
 // Memories
-"memories" = "Воспоминания";
-"memoriesIntro" = "Немного историй, к которым приятно вернуться сегодня.";
+"memories" = "Моменты";
 "memoriesMonthAgo" = "Месяц назад";
-"memoriesOnThisDayInPastYears" = "В этот день";
-"memoriesThisMonth" = "В этом месяце, когда-то";
-"memoriesFromArchive" = "Из архива";
-"memoriesEmpty" = "Пока здесь тихо";
-"memoriesEmptyHint" = "Прошедшие дни и истории, которые вы сохраните, появятся здесь.";
-"memoriesFooter" = "Новая встреча с историями — каждый день.";
+
+"memoriesPastSilent" = "Прошлое сегодня молчит";
+"memoriesEmptyQuestion" = "Как насчёт прожить этот день так, чтобы было что вспомнить?";
+"memoriesSkip" = "Пропустить";
+"memoriesTodayHeading" = "Сегодня есть что вспомнить";
+"memoriesRecorded" = "Хорошо, что мы это записали";
+"memoriesAuthor" = "Автор:";
+"memoriesFriends" = "Друзья:";
+"memoriesRecallDay" = "Вспомнить этот день";
+"memoriesNext" = "Далее";
+"memoriesOpenStory" = "Открыть историю";
+"memoriesEmojiQuestion" = "Поймешь, что за история тут зашифрована?";
+"memoriesFragmentQuestion" = "Помнишь, что тогда случилось?";
+"memoriesWeekAgo" = "Неделю назад";
+"memoriesTwoMonthsAgo" = "2 месяца назад";
+"memoriesThreeMonthsAgo" = "3 месяца назад";
+"memoriesSixMonthsAgo" = "Полгода назад";
+"memoriesYearsAgo.one" = "%lld год назад";
+"memoriesYearsAgo.few" = "%lld года назад";
+"memoriesYearsAgo.other" = "%lld лет назад";
 
 // Common
 "save" = "СОХРАНИТЬ";
 "cancel" = "ОТМЕНА";
 "edit" = "ИЗМЕНИТЬ";
-"delete" = "Удалить";
 "close" = "ЗАКРЫТЬ";
 "continueAction" = "ПРОДОЛЖИТЬ";
 
@@ -29,7 +41,6 @@
 "settings" = "Настройки";
 "languageLabel" = "Язык";
 "notifications" = "Уведомления";
-"icloudSync" = "Синхронизация iCloud";
 "help" = "Помощь";
 "logs" = "Логи";
 "theme" = "Тема";

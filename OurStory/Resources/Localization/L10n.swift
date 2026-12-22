@@ -66,7 +66,6 @@ enum L10n {
     static var save: String { str("save") }
     static var cancel: String { str("cancel") }
     static var edit: String { str("edit") }
-    static var delete: String { str("delete") }
     static var close: String { str("close") }
     static var continueAction: String { str("continueAction") }
     
@@ -84,7 +83,6 @@ enum L10n {
     static var settings: String { str("settings") }
     static var languageLabel: String { str("languageLabel") }
     static var notifications: String { str("notifications") }
-    static var icloudSync: String { str("icloudSync") }
     static var cloudAndBackups: String { str("cloudAndBackups") }
     static var backupError: String { str("backupError") }
     static var backupLastSync: String { str("backupLastSync") }
@@ -129,14 +127,24 @@ enum L10n {
     static var calendar: String { str("calendar") }
     static var search: String { str("search") }
     static var memories: String { str("memories") }
-    static var memoriesIntro: String { str("memoriesIntro") }
-    static var memoriesOnThisDayInPastYears: String { str("memoriesOnThisDayInPastYears") }
     static var memoriesMonthAgo: String { str("memoriesMonthAgo") }
-    static var memoriesThisMonth: String { str("memoriesThisMonth") }
-    static var memoriesFromArchive: String { str("memoriesFromArchive") }
-    static var memoriesEmpty: String { str("memoriesEmpty") }
-    static var memoriesEmptyHint: String { str("memoriesEmptyHint") }
-    static var memoriesFooter: String { str("memoriesFooter") }
+    static var memoriesPastSilent: String { str("memoriesPastSilent") }
+    static var memoriesEmptyQuestion: String { str("memoriesEmptyQuestion") }
+    static var memoriesSkip: String { str("memoriesSkip") }
+    static var memoriesTodayHeading: String { str("memoriesTodayHeading") }
+    static var memoriesRecorded: String { str("memoriesRecorded") }
+    static var memoriesAuthor: String { str("memoriesAuthor") }
+    static var memoriesFriends: String { str("memoriesFriends") }
+    static var memoriesRecallDay: String { str("memoriesRecallDay") }
+    static var memoriesNext: String { str("memoriesNext") }
+    static var memoriesOpenStory: String { str("memoriesOpenStory") }
+    static var memoriesEmojiQuestion: String { str("memoriesEmojiQuestion") }
+    static var memoriesFragmentQuestion: String { str("memoriesFragmentQuestion") }
+    static var memoriesWeekAgo: String { str("memoriesWeekAgo") }
+    static var memoriesTwoMonthsAgo: String { str("memoriesTwoMonthsAgo") }
+    static var memoriesThreeMonthsAgo: String { str("memoriesThreeMonthsAgo") }
+    static var memoriesSixMonthsAgo: String { str("memoriesSixMonthsAgo") }
+    static func memoriesYearsAgo(_ count: Int) -> String { plural("memoriesYearsAgo", count: count) }
     
     // MARK: - Notes
     

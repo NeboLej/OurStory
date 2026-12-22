@@ -20,6 +20,7 @@ enum AppAction {
     case deleteFriendWithNotes(Friend)
     case hideFriend(Friend)
     case editProfile(name: String, color: String)
+    case memoryEmptyEvent
 }
 
 enum NavigateAction {

@@ -44,12 +44,12 @@ enum MemoryPeriod: Hashable {
     
     var text: String {
         switch self {
-        case .week: "Неделю назад"
-        case .month: "Месяц назад"
-        case .twoMonths: "2 месяца назад"
-        case .threeMonths: "3 месяца назад"
-        case .sixMonths: "Пол года назад"
-        case .years(let offsetYear): "\(offsetYear) лет назад"
+        case .week: L10n.memoriesWeekAgo
+        case .month: L10n.memoriesMonthAgo
+        case .twoMonths: L10n.memoriesTwoMonthsAgo
+        case .threeMonths: L10n.memoriesThreeMonthsAgo
+        case .sixMonths: L10n.memoriesSixMonthsAgo
+        case .years(let offsetYear): L10n.memoriesYearsAgo(offsetYear)
         }
     }
 }
