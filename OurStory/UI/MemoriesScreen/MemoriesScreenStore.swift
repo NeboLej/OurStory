@@ -16,7 +16,7 @@ final class MemoriesScreenStore: BaseStore {
         MemoriesScreenState(memories: memories())
     }
 
-    func memories(on date: Date = .now.getOffsetDate(1)) -> [Memory] {
+    func memories(on date: Date = .now) -> [Memory] {
         let calendar = Calendar.current
         let periods: [(MemoryPeriod, Calendar.Component, Int)] = [
             (.week, .day, -7),
@@ -147,7 +147,7 @@ final class MemoriesScreenStore: BaseStore {
                 note: Note(
                     title: "Особенный день",
                     date: calendar.date(byAdding: .month, value: -6, to: date) ?? date,
-                    text: "Провели весь день вместе и сделали много фотографий.",
+                    text: "Провели весь день вместе и сделали много фотографий jasd jasnd knaskjd jasndjk ansdj ajsdn asbdhas bdhasdkjnas dbahsb dahbsd hasdnjsa ndjhasbd habshjd ajksdn asbdh abjhdaksnd jsdajhsb dajsndkj asdjna kjsdajsn dhabshjd akjsdn ajsnda shjbd ajnsd kjan asn djnals dasbd jhabskjdb ahsdb aksbdj abskdka sydbausb dilausd nasdu   sanjd adjnaskjd janskdjn asjdn ahsdba sbdhasj da msdl dlkamsd jnasd kjnskd nakjsdn hbdja bsda jksdlals mdn jdah nsd.",
                     friends: [],//[Friend.mock[0], Friend.mock[1], Friend.mock[2]],
                     owner: Friend.mock.first!
                 ),

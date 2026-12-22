@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct MemoriesScreen: View {
+    
     @Environment(\.scenePhase) private var scenePhase
     @State private var store: MemoriesScreenStore
     private var screenBuilder: ScreenBuilder
@@ -19,21 +20,59 @@ struct MemoriesScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             if isShowGameSatate, store.state.memories.count > currentMemoryIndex {
-                MemoryStarTrail(count: store.state.memories.count,
-                                colors: Color.pickerColors,
-                                currentIndex: currentMemoryIndex)
-                .frame(height: 150)
-                .padding(.horizontal, 16)
-                
                 gameState()
                     .padding(.top, 16)
-            } else {
+            } else if store.state.memories.count > 0 {
                 memoryList()
+            } else {
+                MemoryStarTrail(count: 1,
+                                colors: Color.pickerColors,
+                                currentIndex: currentMemoryIndex)
+                .padding(.horizontal, 32)
+                
+                Text("Прошлое сегодня молчит")
+                    .foregroundStyle(.textMulticolor)
+                    .font(.mySemiBoldItalic(size: 20))
+                    .padding(12)
+                Text("Как насчёт прожить этот день так, чтобы было что вспомнить?")
+                    .foregroundStyle(.textMulticolor)
+                    .font(.myRegular(size: 16))
+                    .multilineTextAlignment(.center)
+                    .padding(12)
+                    .padding(.bottom, 148)
+                
+                Spacer()
             }
         }
+        .frame(maxWidth: .infinity)
         .background {
             FluidGradient(color: currentColor)
                 .ignoresSafeArea()
+        }
+        .overlay(alignment: .topTrailing) {
+            if isShowGameSatate {
+                Button {
+                    withAnimation {
+                        isShowGameSatate = false
+                    }
+                } label: {
+                    HStack {
+                        Text("Пропустить")
+                            .foregroundStyle(.myPrimatyMulticolor)
+                            .font(.myRegular(size: 13))
+                        Image(systemName: "chevron.right")
+                            .font(.myRegular(size: 13))
+                            .padding(.trailing, 12)
+                            .foregroundStyle(.myPrimatyMulticolor)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .onAppear {
+            if store.state.memories.isEmpty {
+                isShowGameSatate = false
+            }
         }
         .navigationTitle("Воспоминания")
         .navigationBarTitleDisplayMode(.inline)
@@ -71,6 +110,7 @@ struct MemoriesScreen: View {
             }
             .padding(.horizontal, 12)
         }
+        .scrollIndicators(.hidden)
         .onAppear {
             currentColor = .myPrimary.opacity(0.5)
         }
@@ -127,35 +167,16 @@ struct MemoriesScreen: View {
     private func gameState() -> some View {
         VStack(spacing: 0) {
             let currentMemory = store.state.memories[currentMemoryIndex]
-            
-            ZStack {
-                Text(currentMemory.period.text)
-                    .font(.mySemiBoldItalic(size: 20))
-                    .foregroundStyle(currentColor)
-                
-                Text(currentMemory.period.text)
-                    .font(.mySemiBoldItalic(size: 20))
-                    .foregroundStyle(currentColor.opacity(0.9))
-            }
-            
-            Text(currentMemory.note.date.toReadable1())
-                .foregroundStyle(.textMulticolor)
-                .font(.mySemiBold(size: 26))
-                .padding(.top, 6)
-            
             memoryPage(currentMemory)
-            
             Spacer()
-            
             footer()
-            
         }
         .padding(.horizontal, 12)
         .onChange(of: currentMemoryIndex) { _, _ in
-            currentColor = Color.pickerColors.randomElement() ?? currentColor
+            currentColor = Color.pickerColors.randomElement()?.opacity(0.7) ?? currentColor
         }
         .onAppear {
-            currentColor = Color.pickerColors.randomElement() ?? currentColor
+            currentColor = Color.pickerColors.randomElement()?.opacity(0.7) ?? currentColor
         }
     }
     
@@ -173,22 +194,43 @@ struct MemoriesScreen: View {
     
     @ViewBuilder
     private func memoryPage(_ memory: Memory) -> some View {
-        if isShowFullStory {
-            ScrollView {
+        ScrollView {
+            MemoryStarTrail(count: store.state.memories.count,
+                            colors: Color.pickerColors,
+                            currentIndex: currentMemoryIndex)
+            .frame(height: 150)
+            
+            ZStack {
+                Text(memory.period.text)
+                    .font(.mySemiBoldItalic(size: 20))
+                    .foregroundStyle(currentColor)
+                
+                Text(memory.period.text)
+                    .font(.mySemiBoldItalic(size: 20))
+                    .foregroundStyle(currentColor.opacity(0.9))
+            }
+            
+            Text(memory.note.date.toReadable1())
+                .foregroundStyle(.textMulticolor)
+                .font(.mySemiBold(size: 26))
+                .padding(.top, 6)
+            
+            if isShowFullStory {
+
                 switch memory.gameCase {
                 case .emojiStory(let string):
                     Text(string)
                         .multilineTextAlignment(.center)
                         .font(.myRegular(size: 24))
-                case .fragment(let string): EmptyView()
+                case .fragment: EmptyView()
                 }
                 
                 noteView(memory.note)
+            } else {
+                gamePageView(memoryGame: memory.gameCase)
+                Spacer()
             }
-        } else {
-            gamePageView(memoryGame: memory.gameCase)
-            Spacer()
-        }
+        }.scrollIndicators(.hidden)
     }
     
     @ViewBuilder
@@ -257,21 +299,43 @@ struct MemoriesScreen: View {
     @ViewBuilder
     private func footer() -> some View {
         VStack {
+            if isShowFullStory {
+                
+                Button {
+                    store.send(.openNotesByDate(store.state.memories[currentMemoryIndex].note.date))
+                } label: {
+                    HStack {
+                        Text("Вспомнить этот день")
+                            .font(.myMedium(size: 14))
+                            .foregroundStyle(.myPrimatyMulticolor)
+                        Image(systemName: "chevron.right")
+                            .font(.myRegular(size: 12))
+                            .padding(.trailing, 12)
+                            .foregroundStyle(.myPrimatyMulticolor)
+                    }
+                }
+                .padding(.bottom, 6)
+                .padding(.leading, 16)
+                
+            }
+            
             Button {
                 withAnimation {
                     if isShowFullStory {
                         currentMemoryIndex += 1
-                        isShowFullStory = false
-                    } else {
-                        isShowFullStory = true
+                        if currentMemoryIndex == store.state.memories.count {
+                            isShowGameSatate = false
+                        }
                     }
+                    
+                    isShowFullStory.toggle()
                 }
             } label: {
                 Text(isShowFullStory ? "Далее" : "Открыть историю")
                     .foregroundStyle(.titleDark)
-                    .font(.myMedium(size: 18))
+                    .font(.myMedium(size: 16))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 8)
             }.buttonStyle(.glassProminent)
                 .tint(.myPrimary)
         }
