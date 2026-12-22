@@ -27,7 +27,6 @@ struct SettingScreen: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // MARK: - Шапка профиля
                 profileHeader()
                 
                 Rectangle()
@@ -39,6 +38,13 @@ struct SettingScreen: View {
                 settingsList()
                 
                 Spacer()
+
+                if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                    Text(verbatim: version)
+                        .font(.myRegular(size: 12))
+                        .foregroundStyle(.textMulticolor.opacity(0.5))
+                        .padding(.bottom, 16)
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -84,6 +90,14 @@ struct SettingScreen: View {
         .padding(.bottom, 28)
     }
     
+    private var showsLogs: Bool {
+        #if DEBUG
+        true
+        #else
+        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }
+
     // MARK: - Список настроек
     @ViewBuilder
     private func settingsList() -> some View {
@@ -105,8 +119,10 @@ struct SettingScreen: View {
                 store.send(.toHelpListScreen)
             }
             
-            settingsRow(icon: "note", title: L10n.logs) {
-                store.send(.toLogScreen)
+            if showsLogs {
+                settingsRow(icon: "note", title: L10n.logs) {
+                    store.send(.toLogScreen)
+                }
             }
             
         }
