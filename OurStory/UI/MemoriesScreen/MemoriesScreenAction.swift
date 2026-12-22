@@ -2,5 +2,5 @@ import Foundation
 
 enum MemoriesScreenAction {
     case refresh
-    case openNote(Note)
+    case openNotesByDate(Date)
 }

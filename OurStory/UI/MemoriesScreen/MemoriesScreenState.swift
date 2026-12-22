@@ -27,14 +27,16 @@ enum MemoryPeriod: Hashable {
     case week
     case month
     case threeMonths
+    case twoMonths
     case sixMonths
     case years(Int)
     
     var priority: Int {
         switch self {
-        case .week: -4
-        case .month: -3
-        case .threeMonths: -2
+        case .week: -5
+        case .month: -4
+        case .threeMonths: -3
+        case .twoMonths: -2
         case .sixMonths: -1
         case .years(let offsetYear): offsetYear
         }
@@ -44,6 +46,7 @@ enum MemoryPeriod: Hashable {
         switch self {
         case .week: "Неделю назад"
         case .month: "Месяц назад"
+        case .twoMonths: "2 месяца назад"
         case .threeMonths: "3 месяца назад"
         case .sixMonths: "Пол года назад"
         case .years(let offsetYear): "\(offsetYear) лет назад"
