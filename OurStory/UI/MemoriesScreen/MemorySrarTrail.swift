@@ -7,6 +7,9 @@
 
 import Foundation
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 /// A decorative progress indicator. Indices start at zero.
 /// Give it a height, e.g. .frame(maxWidth: .infinity).frame(height: 96).
@@ -46,6 +49,21 @@ public struct MemoryStarTrail: View {
             }
             .onChange(of: reduceMotion) { _ in
                 motion = TrailMotion(index: currentIndex)
+            }
+            .task(id: motion.start) {
+                guard !reduceMotion, let previous = motion.previous,
+                      previous.index != motion.target, motion.target < count else { return }
+                let arrival = motion.start.addingTimeInterval(TrailMotion.shrink + TrailMotion.trace)
+                let delay = max(0, arrival.timeIntervalSinceNow)
+                do {
+                    try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                    try Task.checkCancellation()
+                    #if os(iOS)
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    #endif
+                } catch {
+                    return
+                }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Воспоминание")

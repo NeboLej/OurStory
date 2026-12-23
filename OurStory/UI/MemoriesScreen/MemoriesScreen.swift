@@ -78,7 +78,7 @@ struct MemoriesScreen: View {
             }
         }
         .navigationTitle(L10n.memories)
-        .navigationSubtitle(Text(verbatim: isShowGameSatate ? "Игра на память" : ""))
+        .navigationSubtitle(Text(verbatim: isShowGameSatate ? L10n.memoriesGame : ""))
         .navigationBarTitleDisplayMode(.inline)
     }
     

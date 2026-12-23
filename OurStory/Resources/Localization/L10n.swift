@@ -131,6 +131,7 @@ enum L10n {
     static var memoriesPastSilent: String { str("memoriesPastSilent") }
     static var memoriesEmptyQuestion: String { str("memoriesEmptyQuestion") }
     static var memoriesSkip: String { str("memoriesSkip") }
+    static var memoriesGame: String { str("memoriesGame") }
     static var memoriesTodayHeading: String { str("memoriesTodayHeading") }
     static var memoriesRecorded: String { str("memoriesRecorded") }
     static var memoriesAuthor: String { str("memoriesAuthor") }
