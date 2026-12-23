@@ -87,6 +87,7 @@ struct OurStoryApp: App {
             case .active:
                 appStore.syncDownloadAndUpload()
                 NotificationService.shared.rescheduleIfNeeded()
+                NotificationService.shared.scheduleMemoriesIfNeeded(notes: appStore.allNotes, memoriesService: appStore.memoriesService)
                 Task {
                     do {
                         try await BackupService.shared.createIfNeeded()

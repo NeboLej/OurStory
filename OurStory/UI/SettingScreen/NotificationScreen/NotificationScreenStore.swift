@@ -10,6 +10,7 @@ final class NotificationScreenStore: BaseStore {
     
     private(set) var notificationsEnabled = false
     private(set) var dailyReminderEnabled = false
+    private(set) var memoryReminderEnabled = true
     private(set) var reminderTime = Date()
     private(set) var isSystemDenied = false
     
@@ -24,6 +25,7 @@ final class NotificationScreenStore: BaseStore {
         NotificationScreenState(
             notificationsEnabled: notificationsEnabled,
             dailyReminderEnabled: dailyReminderEnabled,
+            memoryReminderEnabled: memoryReminderEnabled,
             reminderTime: reminderTime,
             isSystemDenied: isSystemDenied
         )
@@ -41,6 +43,14 @@ final class NotificationScreenStore: BaseStore {
                 Task { await handleNotificationsToggle(enabled) }
             case .toggleDailyReminder(let enabled):
                 handleDailyReminderToggle(enabled)
+            case .toggleMemoryReminder(let enabled):
+                memoryReminderEnabled = enabled
+                userDefaultsManager.isMemoryReminderEnabled = enabled
+                if enabled {
+                    notificationService.scheduleMemoriesIfNeeded(notes: appStore.allNotes, memoriesService: (appStore as? AppStore)?.memoriesService)
+                } else {
+                    notificationService.cancelMemoryReminder()
+                }
             case .changeReminderTime(let date):
                 handleReminderTimeChange(date)
             case .checkSystemPermission:
@@ -56,6 +66,7 @@ final class NotificationScreenStore: BaseStore {
     private func loadSettings() {
         notificationsEnabled = userDefaultsManager.isNotificationsEnabled
         dailyReminderEnabled = userDefaultsManager.isDailyReminderEnabled
+        memoryReminderEnabled = userDefaultsManager.isMemoryReminderEnabled
         
         var components = DateComponents()
         components.hour = userDefaultsManager.dailyReminderHour
@@ -73,6 +84,7 @@ final class NotificationScreenStore: BaseStore {
             userDefaultsManager.isNotificationsEnabled = false
             userDefaultsManager.isDailyReminderEnabled = false
             notificationService.cancelDailyReminder()
+            notificationService.cancelMemoryReminder()
         }
     }
     
@@ -99,10 +111,14 @@ final class NotificationScreenStore: BaseStore {
         } else {
             dailyReminderEnabled = false
             notificationService.cancelDailyReminder()
+            notificationService.cancelMemoryReminder()
             userDefaultsManager.isDailyReminderEnabled = false
         }
         notificationsEnabled = enabled
         userDefaultsManager.isNotificationsEnabled = enabled
+        if enabled && memoryReminderEnabled {
+            notificationService.scheduleMemoriesIfNeeded(notes: appStore.allNotes, memoriesService: (appStore as? AppStore)?.memoriesService)
+        }
     }
     
     private func handleDailyReminderToggle(_ enabled: Bool) {

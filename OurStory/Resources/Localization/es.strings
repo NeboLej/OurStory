@@ -184,6 +184,10 @@
 "notificationsEnabled" = "Notificaciones";
 "dailyReminderEnabled" = "Recuérdame escribir historias";
 "reminderTime" = "Hora del recordatorio";
+"memoryReminderEnabled" = "Avisarme de recuerdos interesantes";
+"memoryReminderFrequency" = "Como máximo una vez por semana";
+"memoryNotificationTitle" = "Es hora de recordar ✨";
+"memoryNotificationBody" = "Tienes recuerdos interesantes para revivir";
 "notificationReminderTitles" = "¿Cómo estuvo tu día? ✨|No olvides guardar este día|Tus historias te están esperando|¿Qué tal si escribes un par de líneas?|Pssssss, ¿te apetece escribir algunas historias?|¡Hurra! ¡Es hora de escribir historias!|";
 "notificationReminderBodies" = "Incluso unas pocas palabras pueden convertirse en un recuerdo que atesorarás más adelante|Las mejores historias se escriben cuando los sentimientos aún están frescos|Dedica un minuto a guardar algo importante|La Biblia tampoco se escribió en un solo día|Seguro que hoy hay algo sobre lo que puedes escribir|Imagina lo bonito que será recordar cómo fue todo dentro de 5 años|Escribamos una carta a nuestro yo del futuro";
 "notificationPromptTitle" = "¿Quieres que te recuerde escribir tus historias?";

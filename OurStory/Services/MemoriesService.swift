@@ -9,6 +9,7 @@ protocol MemoriesServiceProtocol: AnyObject {
 
     func markViewed()
     func refresh(notes: [Note])
+    func memories(notes: [Note], on date: Date) async -> [Memory]
 }
 
 @MainActor
@@ -27,6 +28,12 @@ final class MemoriesService: MemoriesServiceProtocol {
 
     func markViewed() {
         defaults.memoriesLastViewedDate = .now
+    }
+
+    func memories(notes: [Note], on date: Date) async -> [Memory] {
+        await Task.detached(priority: .utility) {
+            MemorySelector(previousMemories: []).memories(notes: notes, on: date)
+        }.value
     }
 
     func refresh(notes: [Note]) {
@@ -111,7 +118,6 @@ private final class MemorySelector {
             return memory
         }
         cachedMemories = updatedCache
-        
         return memories
     }
 

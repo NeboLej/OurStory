@@ -184,6 +184,10 @@
 "notificationsEnabled" = "Notifications";
 "dailyReminderEnabled" = "Remind me to write stories";
 "reminderTime" = "Reminder time";
+"memoryReminderEnabled" = "Notify me about interesting memories";
+"memoryReminderFrequency" = "No more than once a week";
+"memoryNotificationTitle" = "Time to remember ✨";
+"memoryNotificationBody" = "You have some interesting memories to revisit";
 "notificationReminderTitles" = "How was your day? ✨|Don't forget to save this day|Your stories are waiting for you|How about writing a few lines?|Pssssss, feel like writing some stories?|Yay! It's story time!|";
 "notificationReminderBodies" = "Even a few words can become a memory you'll cherish later|The best stories are written while the feelings are still fresh|Take a minute to save something important|The Bible wasn't written in a day either|I'm sure there's something from today worth writing about|Imagine how wonderful it will be to look back on today in 5 years|Let's write a letter to our future selves";
 "notificationPromptTitle" = "Would you like reminders to write your stories?";

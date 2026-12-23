@@ -306,6 +306,7 @@ final class AppStore: AppStoreProtocol {
         Task {
             allFriends = await friendsRepository.getAllFriends()
             allNotes = await noteRepository.getAllNotes()
+            NotificationService.shared.scheduleMemoriesIfNeeded(notes: allNotes, memoriesService: memoriesService)
             if !hasLoadedMemories {
                 hasLoadedMemories = true
                 memoriesService.refresh(notes: allNotes)

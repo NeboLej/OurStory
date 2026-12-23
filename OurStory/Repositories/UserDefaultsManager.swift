@@ -24,6 +24,7 @@ class UserDefaultsManager {
         case noteDraft
         case notificationsEnabled
         case dailyReminderEnabled
+        case memoryReminderEnabled
         case dailyReminderHour
         case dailyReminderMinute
         case notificationPromptShown
@@ -158,6 +159,11 @@ class UserDefaultsManager {
         set { db.set(newValue, forKey: UserDefaultsKeys.dailyReminderEnabled.rawValue) }
     }
     
+    var isMemoryReminderEnabled: Bool {
+        get { (db.object(forKey: UserDefaultsKeys.memoryReminderEnabled.rawValue) as? Bool) ?? true }
+        set { db.set(newValue, forKey: UserDefaultsKeys.memoryReminderEnabled.rawValue) }
+    }
+
     var dailyReminderHour: Int {
         get {
             let val = db.integer(forKey: UserDefaultsKeys.dailyReminderHour.rawValue)

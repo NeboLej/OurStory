@@ -277,6 +277,10 @@ enum L10n {
     
     static var notificationsEnabled: String { str("notificationsEnabled") }
     static var dailyReminderEnabled: String { str("dailyReminderEnabled") }
+    static var memoryReminderEnabled: String { str("memoryReminderEnabled") }
+    static var memoryReminderFrequency: String { str("memoryReminderFrequency") }
+    static var memoryNotificationTitle: String { str("memoryNotificationTitle") }
+    static var memoryNotificationBody: String { str("memoryNotificationBody") }
     static var reminderTime: String { str("reminderTime") }
     static var notificationReminderTitles: [String] { arr("notificationReminderTitles") }
     static var notificationReminderBodies: [String] { arr("notificationReminderBodies") }
