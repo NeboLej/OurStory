@@ -160,6 +160,7 @@ struct NoteScreen: View {
                       prompt: Text(L10n.storyTitlePlaceholder)
                 .font(.myRegular(size: 17))
                 .foregroundStyle(.textMulticolor.opacity(0.32)), axis: .vertical)
+            .characterLimit(300, text: $title)
             .lineLimit(1...4)
             .foregroundStyle(.textMulticolor.opacity(0.88))
             .focused($focusedField, equals: .title)
@@ -213,6 +214,7 @@ struct NoteScreen: View {
         
         
         TextEditor(text: $story)
+            .characterLimit(5000, text: $story)
             .font(.myMedium(size: 16))
             .scrollContentBackground(.hidden)
             .foregroundStyle(.textMulticolor.opacity(0.7))

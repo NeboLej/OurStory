@@ -2,6 +2,8 @@ import Foundation
 
 struct MemoriesScreenState {
     let memories: [Memory]
+    let isLoading: Bool
+    let hasViewedToday: Bool
 }
 
 struct Memory: Identifiable, Hashable {

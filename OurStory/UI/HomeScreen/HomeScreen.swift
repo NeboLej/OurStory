@@ -132,7 +132,7 @@ struct HomeScreen: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !isShowFriendsList {
-                HomeScreenToolbar {
+                HomeScreenToolbar(hasMemories: store.state.hasMemories) {
                     store.send(.toFriendsList)
                 } onCalendar: {
                     store.send(.toCalendar)

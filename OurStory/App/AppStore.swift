@@ -19,6 +19,7 @@ protocol AppStoreProtocol: AnyObject {
     var cloudLastSuccessDate: Date? { get }
     var cloudLastAttemptSucceeded: Bool { get }
     var cloudHasAttempt: Bool { get }
+    var hasMemories: Bool { get }
     
     var appCoordinator: AppCoordinator { get }
     
@@ -55,6 +56,7 @@ final class AppStoreMock: AppStoreProtocol {
     var cloudLastSuccessDate: Date? = nil
     var cloudLastAttemptSucceeded = false
     var cloudHasAttempt = false
+    var hasMemories = false
     
     var appCoordinator: AppCoordinator = AppCoordinator()
     
@@ -88,6 +90,10 @@ final class AppStore: AppStoreProtocol {
     var currentNotes: [Note] {
         notesByDate[BaseDate(date: selectedDate)] ?? []
     }
+
+    var hasMemories: Bool {
+        !memoriesService.memories.isEmpty
+    }
     
     private(set) var notesByDate: [BaseDate: [Note]] = [:]
     
@@ -105,6 +111,7 @@ final class AppStore: AppStoreProtocol {
     
     var appCoordinator: AppCoordinator = AppCoordinator()
     private var pendingBackupImportURL: URL?
+    private var hasLoadedMemories = false
     var cloudSyncState: CloudSyncState = .idle
     private(set) var cloudLastSuccessDate: Date?
     private(set) var cloudLastAttemptSucceeded = false
@@ -122,6 +129,8 @@ final class AppStore: AppStoreProtocol {
     let userDefaultsManager: UserDefaultsManager = UserDefaultsManager()
     @ObservationIgnored
     let analyticsService: AnalyticsServiceProtocol
+    @ObservationIgnored
+    let memoriesService: MemoriesServiceProtocol
     
     @ObservationIgnored
     var isSyncing = false
@@ -136,12 +145,19 @@ final class AppStore: AppStoreProtocol {
         self.friendsRepository = repositoryFactory.friendRepository
         self.noteRepository = repositoryFactory.noteRepository
         self.analyticsService = repositoryFactory.analyticService
+        self.memoriesService = repositoryFactory.memoriesService
         
         user = userDefaultsManager.getCurrentUser()
         cloudLastSuccessDate = userDefaultsManager.cloudLastSuccessDate
         cloudLastAttemptSucceeded = userDefaultsManager.cloudLastAttemptSucceeded
         cloudHasAttempt = userDefaultsManager.cloudHasAttempt
         
+        memoriesService.onUpdate = { [weak self] memories in
+            if memories.isEmpty {
+                self?.send(.memoryEmptyEvent)
+            }
+        }
+
         cloudKitService.onStateChange = { [weak self] state in
             guard let self else { return }
             self.cloudSyncState = state
@@ -290,6 +306,10 @@ final class AppStore: AppStoreProtocol {
         Task {
             allFriends = await friendsRepository.getAllFriends()
             allNotes = await noteRepository.getAllNotes()
+            if !hasLoadedMemories {
+                hasLoadedMemories = true
+                memoriesService.refresh(notes: allNotes)
+            }
         }
     }
 }

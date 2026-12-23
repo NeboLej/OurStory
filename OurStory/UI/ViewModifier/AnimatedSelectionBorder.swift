@@ -37,3 +37,13 @@ struct AnimatedSelectionBorder: ViewModifier {
             .animation(.easeInOut(duration: 0.25), value: isSelected)
     }
 }
+
+
+extension View {
+    func animatedSelectionBorder(isSelected: Bool) -> some View {
+        modifier(
+            AnimatedSelectionBorder(isSelected: isSelected)
+        )
+    }
+}
+

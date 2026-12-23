@@ -13,13 +13,16 @@ protocol RepositoryFactoryProtocol {
     var friendRepository: FriendRepositoryProtocol { get }
     var noteRepository: NoteRepositoryProtocol { get }
     var analyticService: AnalyticsServiceProtocol { get }
+    var memoriesService: MemoriesServiceProtocol { get }
 }
 
+@MainActor
 class RepositoryFactory: RepositoryFactoryProtocol {
     let userRepository: UserRepositoryProtocol
     let friendRepository: FriendRepositoryProtocol
     let noteRepository: NoteRepositoryProtocol
     let analyticService: AnalyticsServiceProtocol
+    let memoriesService: MemoriesServiceProtocol
     
     init() {
         let dbPool: DatabasePool = DatabaseManager.shared.dbPool
@@ -27,6 +30,7 @@ class RepositoryFactory: RepositoryFactoryProtocol {
         self.userRepository = UserRepository(dbPool: dbPool)
         self.friendRepository = FriendRepository(dbPool: dbPool)
         self.noteRepository = NoteRepository(dbPool: dbPool)
+        self.memoriesService = MemoriesService()
         
         #if DEBUG
         self.analyticService = MockAnalyticsService()

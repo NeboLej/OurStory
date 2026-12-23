@@ -30,6 +30,7 @@ class UserDefaultsManager {
         case cloudProfileChecked
         case cloudLastSuccessDate
         case cloudLastAttemptSucceeded
+        case memoriesLastViewedDate
         case cloudHasAttempt
     }
     
@@ -105,6 +106,11 @@ class UserDefaultsManager {
     var cloudHasAttempt: Bool {
         get { db.bool(forKey: UserDefaultsKeys.cloudHasAttempt.rawValue) }
         set { db.set(newValue, forKey: UserDefaultsKeys.cloudHasAttempt.rawValue) }
+    }
+
+    var memoriesLastViewedDate: Date? {
+        get { db.object(forKey: UserDefaultsKeys.memoriesLastViewedDate.rawValue) as? Date }
+        set { db.set(newValue, forKey: UserDefaultsKeys.memoriesLastViewedDate.rawValue) }
     }
 
     // MARK: - Note Draft

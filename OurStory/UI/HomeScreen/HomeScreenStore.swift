@@ -14,7 +14,9 @@ final class HomeScreenStore: BaseStore {
         let currentDate = appStore.selectedDate
         let notes = appStore.currentNotes
 //        let hasNotes = notes != nil && !notes.isEmpty
-        return HomeScreenState(selectedNotes: notes, selectedDate: currentDate, cloudSyncState: appStore.cloudSyncState, emptyStateText: emptyTextByDate(for: currentDate))
+        return HomeScreenState(selectedNotes: notes, selectedDate: currentDate,
+                               cloudSyncState: appStore.cloudSyncState, emptyStateText: emptyTextByDate(for: currentDate),
+                               hasMemories: appStore.hasMemories)
     }
     
     private var emptyTextByDateDict: [BaseDate: String] = [:]

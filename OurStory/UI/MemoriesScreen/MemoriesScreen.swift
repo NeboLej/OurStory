@@ -3,23 +3,27 @@ import SwiftUI
 struct MemoriesScreen: View {
     
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var store: MemoriesScreenStore
     private var screenBuilder: ScreenBuilder
     
     @State private var currentMemoryIndex: Int = 0
     @State private var isShowFullStory: Bool = false
-    @State private var isShowGameSatate: Bool = true
+    @State private var isShowGameSatate: Bool
     
     @State var currentColor = Color.myAccentColor1
     
     init(store: MemoriesScreenStore, screenBuilder: ScreenBuilder) {
         self.store = store
         self.screenBuilder = screenBuilder
+        self._isShowGameSatate = State(initialValue: !store.state.hasViewedToday)
     }
     
     var body: some View {
         VStack(spacing: 0) {
-            if isShowGameSatate, store.state.memories.count > currentMemoryIndex {
+            if store.state.isLoading {
+                ProgressView()
+            } else if isShowGameSatate, store.state.memories.count > currentMemoryIndex {
                 gameState()
                     .padding(.top, 16)
             } else if store.state.memories.count > 0 {
@@ -49,32 +53,32 @@ struct MemoriesScreen: View {
             FluidGradient(color: currentColor)
                 .ignoresSafeArea()
         }
-        .overlay(alignment: .topTrailing) {
-            if isShowGameSatate {
-                Button {
-                    withAnimation {
-                        isShowGameSatate = false
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if !store.state.isLoading && !store.state.memories.isEmpty {
+                    Button {
+                        withAnimation {
+                            currentMemoryIndex = 0
+                            isShowFullStory = false
+                            isShowGameSatate.toggle()
+                        }
+                    } label: {
+                        Image(systemName: isShowGameSatate ? "list.bullet" : "gamecontroller")
                     }
-                } label: {
-                    HStack {
-                        Text(L10n.memoriesSkip)
-                            .foregroundStyle(.myPrimatyMulticolor)
-                            .font(.myRegular(size: 13))
-                        Image(systemName: "chevron.right")
-                            .font(.myRegular(size: 13))
-                            .padding(.trailing, 12)
-                            .foregroundStyle(.myPrimatyMulticolor)
-                    }
+                    .accessibilityLabel(isShowGameSatate ? L10n.memoriesTodayHeading : L10n.memoriesOpenStory)
                 }
-                .buttonStyle(.plain)
             }
         }
         .onAppear {
-            if store.state.memories.isEmpty {
-                isShowGameSatate = false
+            store.send(.screenAppeared)
+        }
+        .onChange(of: store.state.isLoading) { _, isLoading in
+            if !isLoading {
+                store.send(.screenAppeared)
             }
         }
         .navigationTitle(L10n.memories)
+        .navigationSubtitle(Text(verbatim: isShowGameSatate ? "Игра на память" : ""))
         .navigationBarTitleDisplayMode(.inline)
     }
     
@@ -173,10 +177,10 @@ struct MemoriesScreen: View {
         }
         .padding(.horizontal, 12)
         .onChange(of: currentMemoryIndex) { _, _ in
-            currentColor = Color.pickerColors.randomElement()?.opacity(0.7) ?? currentColor
+            currentColor = Color.pickerColors.randomElement()?.opacity(colorScheme == .dark ? 0.7 : 0.2) ?? currentColor
         }
         .onAppear {
-            currentColor = Color.pickerColors.randomElement()?.opacity(0.7) ?? currentColor
+            currentColor = Color.pickerColors.randomElement()?.opacity(colorScheme == .dark ? 0.7 : 0.2) ?? currentColor
         }
     }
     

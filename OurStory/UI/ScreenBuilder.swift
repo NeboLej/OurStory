@@ -120,7 +120,7 @@ final class ScreenBuilder {
         case .onboarding: OnboardingScreen(store: OnboardingScreenStore(appStore: appStore))
         case .calendar: CalendarScreen(store: CalendarScreenStore(appStore: appStore), screenBuilder: self)
         case .search: SearchScreen(store: SearchScreenStore(appStore: appStore), screenBuilder: self)
-        case .memories: MemoriesScreen(store: MemoriesScreenStore(appStore: appStore), screenBuilder: self)
+        case .memories: MemoriesScreen(store: MemoriesScreenStore(appStore: appStore, memoriesService: repositories.memoriesService), screenBuilder: self)
         case .helpList: HelpListScreen()
         case .help(let help): HelpScreen(help: help)
         case .syncProgress(let config):

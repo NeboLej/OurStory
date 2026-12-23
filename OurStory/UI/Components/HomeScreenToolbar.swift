@@ -33,6 +33,7 @@ struct HomeScreenToolbar: View {
         }
     }
     
+    var hasMemories = false
     let onFriends: () -> Void
     let onCalendar: () -> Void
     let onSearch: () -> Void
@@ -78,7 +79,7 @@ struct HomeScreenToolbar: View {
             VStack(alignment: .center, spacing: 3) {
                 Image(systemName: item.iconName)
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(.textMulticolor)
+                    .foregroundStyle(item == .memories && hasMemories ? Color.myAccentColor2 : Color.textMulticolor)
                 
                 if !item.name.isEmpty {
                     Text(item.name)

@@ -29,6 +29,9 @@ extension AppStore {
                 await noteRepository.saveOrUpdateNote(newNote)
             }
             sortedNotes = allNewNotes
+            if !allNewNotes.isEmpty {
+                memoriesService.refresh(notes: allNotes)
+            }
         }
         
         Task {
