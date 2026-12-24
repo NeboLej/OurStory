@@ -9,14 +9,13 @@ struct MemoriesScreen: View {
     
     @State private var currentMemoryIndex: Int = 0
     @State private var isShowFullStory: Bool = false
-    @State private var isShowGameSatate: Bool
+    @State private var isShowGameSatate = false
     
     @State var currentColor = Color.myAccentColor1
     
     init(store: MemoriesScreenStore, screenBuilder: ScreenBuilder) {
         self.store = store
         self.screenBuilder = screenBuilder
-        self._isShowGameSatate = State(initialValue: !store.state.hasViewedToday)
     }
     
     var body: some View {
@@ -70,6 +69,9 @@ struct MemoriesScreen: View {
             }
         }
         .onAppear {
+            currentMemoryIndex = 0
+            isShowFullStory = false
+            isShowGameSatate = !store.state.hasViewedToday
             store.send(.screenAppeared)
         }
         .onChange(of: store.state.isLoading) { _, isLoading in
@@ -78,7 +80,7 @@ struct MemoriesScreen: View {
             }
         }
         .navigationTitle(L10n.memories)
-        .navigationSubtitle(Text(verbatim: isShowGameSatate ? L10n.memoriesGame : ""))
+        .navigationSubtitle(Text(verbatim: !store.state.isLoading && isShowGameSatate && store.state.memories.count > currentMemoryIndex ? L10n.memoriesGame : ""))
         .navigationBarTitleDisplayMode(.inline)
     }
     
