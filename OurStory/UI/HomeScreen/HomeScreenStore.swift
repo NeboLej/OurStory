@@ -11,16 +11,21 @@ import SwiftUI
 final class HomeScreenStore: BaseStore {
     
     var state: HomeScreenState {
-        let isSyncing = appStore.cloudSyncState == .uploading || appStore.cloudSyncState == .downloading
         let currentDate = appStore.selectedDate
         let notes = appStore.currentNotes
 //        let hasNotes = notes != nil && !notes.isEmpty
-        return HomeScreenState(selectedNotes: notes, selectedDate: currentDate, isSyncing: isSyncing, emptyStateText: emptyTextByDate(for: currentDate))
+        return HomeScreenState(selectedNotes: notes, selectedDate: currentDate,
+                               cloudSyncState: appStore.cloudSyncState, emptyStateText: emptyTextByDate(for: currentDate),
+                               hasMemories: appStore.hasMemories)
     }
     
     private var emptyTextByDateDict: [BaseDate: String] = [:]
     private let calendar = Calendar.current
     
+    func retryCloudSync() {
+        appStore.syncUpload()
+    }
+
     func clearEmptyTextCache() {
         emptyTextByDateDict.removeAll()
     }
@@ -44,6 +49,7 @@ final class HomeScreenStore: BaseStore {
             case .toSettings: appStore.send(.toSettings)
             case .toCalendar: appStore.send(.toCalendar)
             case .toSearch: appStore.send(.toSearch)
+            case .toMemories: appStore.send(.toMemories)
             case .swipeDate(let days):
                 let newDate = calendar.date(byAdding: .day, value: days, to: appStore.selectedDate) ?? appStore.selectedDate
                 appStore.send(.selectedDate(newDate))

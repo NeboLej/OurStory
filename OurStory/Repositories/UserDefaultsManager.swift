@@ -24,10 +24,15 @@ class UserDefaultsManager {
         case noteDraft
         case notificationsEnabled
         case dailyReminderEnabled
+        case memoryReminderEnabled
         case dailyReminderHour
         case dailyReminderMinute
         case notificationPromptShown
         case cloudProfileChecked
+        case cloudLastSuccessDate
+        case cloudLastAttemptSucceeded
+        case memoriesLastViewedDate
+        case cloudHasAttempt
     }
     
     func getCurrentUser() -> User {
@@ -86,6 +91,29 @@ class UserDefaultsManager {
         set { db.set(newValue, forKey: UserDefaultsKeys.cloudProfileChecked.rawValue) }
     }
     
+    var cloudLastSuccessDate: Date? {
+        get {
+            let timestamp = db.double(forKey: UserDefaultsKeys.cloudLastSuccessDate.rawValue)
+            return timestamp > 0 ? Date(timeIntervalSince1970: timestamp) : nil
+        }
+        set { db.set(newValue?.timeIntervalSince1970 ?? 0, forKey: UserDefaultsKeys.cloudLastSuccessDate.rawValue) }
+    }
+
+    var cloudLastAttemptSucceeded: Bool {
+        get { db.bool(forKey: UserDefaultsKeys.cloudLastAttemptSucceeded.rawValue) }
+        set { db.set(newValue, forKey: UserDefaultsKeys.cloudLastAttemptSucceeded.rawValue) }
+    }
+
+    var cloudHasAttempt: Bool {
+        get { db.bool(forKey: UserDefaultsKeys.cloudHasAttempt.rawValue) }
+        set { db.set(newValue, forKey: UserDefaultsKeys.cloudHasAttempt.rawValue) }
+    }
+
+    var memoriesLastViewedDate: Date? {
+        get { db.object(forKey: UserDefaultsKeys.memoriesLastViewedDate.rawValue) as? Date }
+        set { db.set(newValue, forKey: UserDefaultsKeys.memoriesLastViewedDate.rawValue) }
+    }
+
     // MARK: - Note Draft
     
     struct NoteDraft: Codable {
@@ -131,6 +159,11 @@ class UserDefaultsManager {
         set { db.set(newValue, forKey: UserDefaultsKeys.dailyReminderEnabled.rawValue) }
     }
     
+    var isMemoryReminderEnabled: Bool {
+        get { (db.object(forKey: UserDefaultsKeys.memoryReminderEnabled.rawValue) as? Bool) ?? true }
+        set { db.set(newValue, forKey: UserDefaultsKeys.memoryReminderEnabled.rawValue) }
+    }
+
     var dailyReminderHour: Int {
         get {
             let val = db.integer(forKey: UserDefaultsKeys.dailyReminderHour.rawValue)

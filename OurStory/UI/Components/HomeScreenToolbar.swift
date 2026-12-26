@@ -12,13 +12,14 @@ struct HomeScreenToolbar: View {
     @Environment(LocaleManager.self) private var localeManager
     
     enum MenuItem {
-        case friends, calendar, search
+        case friends, calendar, search, memories
         
         var iconName: String {
             switch self {
             case .friends: return "person.3.sequence"
             case .calendar: return "calendar"
             case .search: return "magnifyingglass"
+            case .memories: return "sparkles"
             }
         }
         
@@ -27,13 +28,16 @@ struct HomeScreenToolbar: View {
             case .friends: return L10n.friends
             case .calendar: return L10n.calendar
             case .search: return L10n.search
+            case .memories: return L10n.memories
             }
         }
     }
     
+    var hasMemories = false
     let onFriends: () -> Void
     let onCalendar: () -> Void
     let onSearch: () -> Void
+    let onMemories: () -> Void
     let onNewNote: () -> Void
     
     var body: some View {
@@ -41,9 +45,10 @@ struct HomeScreenToolbar: View {
         HStack {
             GlassEffectContainer(spacing: 8) {
 
-                HStack(alignment: .bottom, spacing: 16) {
+                HStack(alignment: .bottom, spacing: 12) {
                     munuItem(.friends, action: onFriends)
                     munuItem(.calendar, action: onCalendar)
+                    munuItem(.memories, action: onMemories)
                     munuItem(.search, action: onSearch)
                 }
                 .padding(.horizontal, 20)
@@ -74,7 +79,7 @@ struct HomeScreenToolbar: View {
             VStack(alignment: .center, spacing: 3) {
                 Image(systemName: item.iconName)
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(.textMulticolor)
+                    .foregroundStyle(item == .memories && hasMemories ? Color.myAccentColor2 : Color.textMulticolor)
                 
                 if !item.name.isEmpty {
                     Text(item.name)
@@ -96,6 +101,8 @@ struct HomeScreenToolbar: View {
         
     } onSearch: {
         
+    } onMemories: {
+
     } onNewNote: {
         
     }

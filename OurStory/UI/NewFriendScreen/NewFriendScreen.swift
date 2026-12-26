@@ -170,6 +170,7 @@ struct NewFriendScreen: View {
                     .foregroundColor(.textMulticolor)
                 
                 TextField(L10n.enterNameShortPlaceholder, text: $name)
+                    .characterLimit(100, text: $name)
                     .font(.myItalic(size: 20))
                     .foregroundColor(.textMulticolor)
                     .tint(.textMulticolor)

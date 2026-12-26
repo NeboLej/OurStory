@@ -1,8 +1,31 @@
+// Memories
+"memoriesPastSilent" = "El pasado guarda silencio hoy";
+"memoriesEmptyQuestion" = "¿Qué tal si haces de hoy un día para recordar?";
+"memoriesSkip" = "Omitir";
+"memoriesGame" = "Juego de memoria";
+"memoriesTodayHeading" = "Hoy hay algo que recordar";
+"memoriesRecorded" = "Qué bien que lo escribimos";
+"memoriesAuthor" = "Autor:";
+"memoriesFriends" = "Amigos:";
+"memoriesRecallDay" = "Recordar este día";
+"memoriesNext" = "Siguiente";
+"memoriesOpenStory" = "Abrir historia";
+"memoriesEmojiQuestion" = "¿Adivinas qué historia se esconde aquí?";
+"memoriesFragmentQuestion" = "¿Recuerdas qué pasó entonces?";
+"memoriesWeekAgo" = "Hace una semana";
+"memoriesTwoMonthsAgo" = "Hace 2 meses";
+"memoriesThreeMonthsAgo" = "Hace 3 meses";
+"memoriesSixMonthsAgo" = "Hace seis meses";
+"memoriesYearsAgo.one" = "Hace %lld año";
+"memoriesYearsAgo.few" = "Hace %lld años";
+"memoriesYearsAgo.other" = "Hace %lld años";
+"memories" = "Recuerdos";
+"memoriesMonthAgo" = "Hace un mes";
+
 // Common
 "save" = "GUARDAR";
 "cancel" = "CANCELAR";
 "edit" = "EDITAR";
-"delete" = "Eliminar";
 "close" = "CERRAR";
 "continueAction" = "CONTINUAR";
 
@@ -18,7 +41,6 @@
 "settings" = "Ajustes";
 "languageLabel" = "Idioma";
 "notifications" = "Notificaciones";
-"icloudSync" = "Sincronización con iCloud";
 "help" = "Ayuda";
 "logs" = "Registros";
 "theme" = "Tema";
@@ -108,6 +130,11 @@
 "syncWaitingApproval" = "Esperando la aprobación del intercambio de historias...";
 "syncTellingStories" = "Compartiendo historias...";
 "syncCompleted" = "¡Intercambio de historias completado!";
+"cloudSyncFailed" = "No se pudo sincronizar con iCloud";
+"cloudSyncRetry" = "Reintentar";
+"cloudSyncLater" = "Más tarde";
+"cloudSyncStorageFull" = "El almacenamiento de iCloud está lleno. Libera espacio o amplía tu plan en los ajustes de iCloud y vuelve a intentarlo.";
+"cloudSyncMessage" = "Comprueba tu conexión a internet y los ajustes de iCloud, y vuelve a intentarlo.";
 "syncError" = "Error de intercambio: %@";
 "syncErrorNotConnected" = "No conectado con el usuario.";
 "syncErrorUserRejected" = "El usuario rechazó el intercambio.";
@@ -158,6 +185,10 @@
 "notificationsEnabled" = "Notificaciones";
 "dailyReminderEnabled" = "Recuérdame escribir historias";
 "reminderTime" = "Hora del recordatorio";
+"memoryReminderEnabled" = "Avisarme de recuerdos interesantes";
+"memoryReminderFrequency" = "Como máximo una vez por semana";
+"memoryNotificationTitle" = "Es hora de recordar ✨";
+"memoryNotificationBody" = "Tienes recuerdos interesantes para revivir";
 "notificationReminderTitles" = "¿Cómo estuvo tu día? ✨|No olvides guardar este día|Tus historias te están esperando|¿Qué tal si escribes un par de líneas?|Pssssss, ¿te apetece escribir algunas historias?|¡Hurra! ¡Es hora de escribir historias!|";
 "notificationReminderBodies" = "Incluso unas pocas palabras pueden convertirse en un recuerdo que atesorarás más adelante|Las mejores historias se escriben cuando los sentimientos aún están frescos|Dedica un minuto a guardar algo importante|La Biblia tampoco se escribió en un solo día|Seguro que hoy hay algo sobre lo que puedes escribir|Imagina lo bonito que será recordar cómo fue todo dentro de 5 años|Escribamos una carta a nuestro yo del futuro";
 "notificationPromptTitle" = "¿Quieres que te recuerde escribir tus historias?";
@@ -166,3 +197,31 @@
 "notNow" = "Ahora no";
 "notificationDeniedMessage" = "Las notificaciones están desactivadas en los ajustes del sistema. Actívalas para recibir recordatorios.";
 "notificationOpenSettings" = "ABRIR AJUSTES";
+
+"cloudAndBackups" = "Nube y copias";
+"backupError" = "Error";
+"backupLastSync" = "Última sincronización correcta";
+"backupNoSync" = "Aún no hay sincronizaciones correctas";
+"backupRetrySync" = "Sincronizar de nuevo";
+"backupSyncing" = "Sincronizando…";
+"backupSyncFailed" = "Error de sincronización";
+"backupSyncSucceeded" = "Correcta";
+"backupNoStatus" = "Sin estado";
+"backupsTitle" = "Copias de seguridad";
+"backupDescription" = "Guardamos copias de seguridad de todas tus historias y amigos en este dispositivo cada 2 días. Si quieres mayor seguridad, también puedes guardarlas donde prefieras.";
+"backupCreate" = "Crear copia";
+"backupImport" = "Importar copia";
+"backupImportSuccessTitle" = "Copia importada";
+"backupImportSuccessMessage" = "La copia se ha importado correctamente. Ahora puedes restaurarla.";
+"backupEmpty" = "Aún no hay copias";
+"backupStories" = "Número de historias";
+"backupFriends" = "Número de amigos";
+"backupDownload" = "Descargar";
+"backupRestore" = "Restaurar";
+"restoreConflicts" = "Se encontraron registros coincidentes";
+"restoreReplace" = "Reemplazar";
+"restoreSkip" = "Omitir";
+"restoreConflictDescription" = "¿Reemplazar los registros existentes con la copia u omitirlos? Se añadirán los registros nuevos.";
+"restoreComplete" = "Copia restaurada";
+"restoreInvalid" = "El archivo de copia está dañado o no está disponible.";
+"restoreSyncBusy" = "Espera a que termine la sincronización e inténtalo de nuevo.";

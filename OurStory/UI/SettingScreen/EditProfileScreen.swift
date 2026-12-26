@@ -45,6 +45,7 @@ struct EditProfileScreen: View {
                         .foregroundColor(.textMulticolor)
                     
                     TextField(L10n.enterNamePlaceholder, text: $name)
+                        .characterLimit(100, text: $name)
                         .font(.myItalic(size: 20))
                         .foregroundColor(.textMulticolor)
                         .tint(.textMulticolor)

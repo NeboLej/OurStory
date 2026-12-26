@@ -15,6 +15,12 @@ enum L10n {
     }
     
     private static var strings: [String: String] = loadStrings(for: language)
+    static var cloudSyncFailed: String { str("cloudSyncFailed") }
+    static var cloudSyncRetry: String { str("cloudSyncRetry") }
+    static var cloudSyncLater: String { str("cloudSyncLater") }
+    static var cloudSyncMessage: String { str("cloudSyncMessage") }
+    static var cloudSyncStorageFull: String { str("cloudSyncStorageFull") }
+
     // MARK: - Loading
     
     private static func loadStrings(for lang: AppLanguage) -> [String: String] {
@@ -60,7 +66,6 @@ enum L10n {
     static var save: String { str("save") }
     static var cancel: String { str("cancel") }
     static var edit: String { str("edit") }
-    static var delete: String { str("delete") }
     static var close: String { str("close") }
     static var continueAction: String { str("continueAction") }
     
@@ -78,7 +83,33 @@ enum L10n {
     static var settings: String { str("settings") }
     static var languageLabel: String { str("languageLabel") }
     static var notifications: String { str("notifications") }
-    static var icloudSync: String { str("icloudSync") }
+    static var cloudAndBackups: String { str("cloudAndBackups") }
+    static var backupError: String { str("backupError") }
+    static var backupLastSync: String { str("backupLastSync") }
+    static var backupNoSync: String { str("backupNoSync") }
+    static var backupRetrySync: String { str("backupRetrySync") }
+    static var backupSyncing: String { str("backupSyncing") }
+    static var backupSyncFailed: String { str("backupSyncFailed") }
+    static var backupSyncSucceeded: String { str("backupSyncSucceeded") }
+    static var backupNoStatus: String { str("backupNoStatus") }
+    static var backupsTitle: String { str("backupsTitle") }
+    static var backupDescription: String { str("backupDescription") }
+    static var backupCreate: String { str("backupCreate") }
+    static var backupImport: String { str("backupImport") }
+    static var backupImportSuccessTitle: String { str("backupImportSuccessTitle") }
+    static var backupImportSuccessMessage: String { str("backupImportSuccessMessage") }
+    static var backupEmpty: String { str("backupEmpty") }
+    static var backupStories: String { str("backupStories") }
+    static var backupFriends: String { str("backupFriends") }
+    static var backupDownload: String { str("backupDownload") }
+    static var backupRestore: String { str("backupRestore") }
+    static var restoreConflicts: String { str("restoreConflicts") }
+    static var restoreReplace: String { str("restoreReplace") }
+    static var restoreSkip: String { str("restoreSkip") }
+    static var restoreConflictDescription: String { str("restoreConflictDescription") }
+    static var restoreComplete: String { str("restoreComplete") }
+    static var restoreInvalid: String { str("restoreInvalid") }
+    static var restoreSyncBusy: String { str("restoreSyncBusy") }
     static var help: String { str("help") }
     static var logs: String { str("logs") }
     static var theme: String { str("theme") }
@@ -95,6 +126,26 @@ enum L10n {
     static var friends: String { str("friends") }
     static var calendar: String { str("calendar") }
     static var search: String { str("search") }
+    static var memories: String { str("memories") }
+    static var memoriesMonthAgo: String { str("memoriesMonthAgo") }
+    static var memoriesPastSilent: String { str("memoriesPastSilent") }
+    static var memoriesEmptyQuestion: String { str("memoriesEmptyQuestion") }
+    static var memoriesSkip: String { str("memoriesSkip") }
+    static var memoriesGame: String { str("memoriesGame") }
+    static var memoriesTodayHeading: String { str("memoriesTodayHeading") }
+    static var memoriesRecorded: String { str("memoriesRecorded") }
+    static var memoriesAuthor: String { str("memoriesAuthor") }
+    static var memoriesFriends: String { str("memoriesFriends") }
+    static var memoriesRecallDay: String { str("memoriesRecallDay") }
+    static var memoriesNext: String { str("memoriesNext") }
+    static var memoriesOpenStory: String { str("memoriesOpenStory") }
+    static var memoriesEmojiQuestion: String { str("memoriesEmojiQuestion") }
+    static var memoriesFragmentQuestion: String { str("memoriesFragmentQuestion") }
+    static var memoriesWeekAgo: String { str("memoriesWeekAgo") }
+    static var memoriesTwoMonthsAgo: String { str("memoriesTwoMonthsAgo") }
+    static var memoriesThreeMonthsAgo: String { str("memoriesThreeMonthsAgo") }
+    static var memoriesSixMonthsAgo: String { str("memoriesSixMonthsAgo") }
+    static func memoriesYearsAgo(_ count: Int) -> String { plural("memoriesYearsAgo", count: count) }
     
     // MARK: - Notes
     
@@ -227,6 +278,10 @@ enum L10n {
     
     static var notificationsEnabled: String { str("notificationsEnabled") }
     static var dailyReminderEnabled: String { str("dailyReminderEnabled") }
+    static var memoryReminderEnabled: String { str("memoryReminderEnabled") }
+    static var memoryReminderFrequency: String { str("memoryReminderFrequency") }
+    static var memoryNotificationTitle: String { str("memoryNotificationTitle") }
+    static var memoryNotificationBody: String { str("memoryNotificationBody") }
     static var reminderTime: String { str("reminderTime") }
     static var notificationReminderTitles: [String] { arr("notificationReminderTitles") }
     static var notificationReminderBodies: [String] { arr("notificationReminderBodies") }

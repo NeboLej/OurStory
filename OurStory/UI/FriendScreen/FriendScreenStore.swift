@@ -162,7 +162,7 @@ final class FriendScreenStore: BaseStore {
         syncService.startDiscovery(friend: friend, notes: unsentNotes)
         startSearchTimeout()
         
-        #if DEBUG
+        #if DEBUG && targetEnvironment(simulator)
         // TEMPORARY: fake a nearby friend for App Store screenshots
         if ProcessInfo.processInfo.arguments.contains(PromoDataSeeder.launchArgument) {
             Task { @MainActor [weak self] in

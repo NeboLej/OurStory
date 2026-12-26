@@ -20,7 +20,7 @@ struct OurStoryApp: App {
     @State private var localeManager = LocaleManager.shared
     
     init() {
-        #if DEBUG
+        #if DEBUG && targetEnvironment(simulator)
         PromoDataSeeder.seedIfRequested()
         #endif
         let repositoryFactory: RepositoryFactoryProtocol = RepositoryFactory()
@@ -43,6 +43,10 @@ struct OurStoryApp: App {
                         }
                     }
                 }
+            }
+            .onOpenURL { url in
+                isLaunchCompleted = true
+                appStore.openBackup(url)
             }
             .environment(themeManager)
             .environment(localeManager)
@@ -72,20 +76,33 @@ struct OurStoryApp: App {
             // Initial sync on first launch (onChange doesn't fire for the initial scenePhase value)
             appStore.syncDownloadAndUpload()
             NotificationService.shared.rescheduleIfNeeded()
+            do {
+                try await BackupService.shared.createIfNeeded()
+            } catch {
+                Logger.log("Automatic backup failed: \(error)", location: .GRDB, event: .error(error))
+            }
         }
         .onChange(of: scenePhase, { oldValue, newValue in
             switch newValue {
             case .active:
                 appStore.syncDownloadAndUpload()
                 NotificationService.shared.rescheduleIfNeeded()
+                NotificationService.shared.scheduleMemoriesIfNeeded(notes: appStore.allNotes, memoriesService: appStore.memoriesService)
+                Task {
+                    do {
+                        try await BackupService.shared.createIfNeeded()
+                    } catch {
+                        Logger.log("Automatic backup failed: \(error)", location: .GRDB, event: .error(error))
+                    }
+                }
             case .background:
                 guard !appStore.isSyncing else { break }
                 let backgroundTask = UIApplication.shared.beginBackgroundTask()
+                appStore.isSyncing = true
                 Task {
                     await appStore.cloudKitService.uploadAll()
-                    await MainActor.run {
-                        UIApplication.shared.endBackgroundTask(backgroundTask)
-                    }
+                    appStore.isSyncing = false
+                    UIApplication.shared.endBackgroundTask(backgroundTask)
                 }
             default:
                 break

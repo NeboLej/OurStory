@@ -1,8 +1,31 @@
+// Memories
+"memoriesPastSilent" = "The past is quiet today";
+"memoriesEmptyQuestion" = "How about making today a day worth remembering?";
+"memoriesSkip" = "Skip";
+"memoriesGame" = "Memory game";
+"memoriesTodayHeading" = "There's something to remember today";
+"memoriesRecorded" = "It's good that we wrote it down";
+"memoriesAuthor" = "Author:";
+"memoriesFriends" = "Friends:";
+"memoriesRecallDay" = "Remember this day";
+"memoriesNext" = "Next";
+"memoriesOpenStory" = "Open story";
+"memoriesEmojiQuestion" = "Can you guess the story hidden here?";
+"memoriesFragmentQuestion" = "Do you remember what happened then?";
+"memoriesWeekAgo" = "A week ago";
+"memoriesTwoMonthsAgo" = "2 months ago";
+"memoriesThreeMonthsAgo" = "3 months ago";
+"memoriesSixMonthsAgo" = "Six months ago";
+"memoriesYearsAgo.one" = "%lld year ago";
+"memoriesYearsAgo.few" = "%lld years ago";
+"memoriesYearsAgo.other" = "%lld years ago";
+"memories" = "Memories";
+"memoriesMonthAgo" = "A month ago";
+
 // Common
 "save" = "SAVE";
 "cancel" = "CANCEL";
 "edit" = "EDIT";
-"delete" = "Delete";
 "close" = "CLOSE";
 "continueAction" = "CONTINUE";
 
@@ -18,7 +41,6 @@
 "settings" = "Settings";
 "languageLabel" = "Language";
 "notifications" = "Notifications";
-"icloudSync" = "iCloud Sync";
 "help" = "Help";
 "logs" = "Logs";
 "theme" = "Theme";
@@ -108,6 +130,11 @@
 "syncWaitingApproval" = "Waiting for story exchange approval...";
 "syncTellingStories" = "Sharing stories...";
 "syncCompleted" = "Story exchange completed!";
+"cloudSyncFailed" = "Couldn’t sync with iCloud";
+"cloudSyncRetry" = "Try Again";
+"cloudSyncLater" = "Later";
+"cloudSyncStorageFull" = "Your iCloud storage is full. Free up space or upgrade your storage in iCloud settings, then try again.";
+"cloudSyncMessage" = "Check your internet connection and iCloud settings, then try again.";
 "syncError" = "Exchange error: %@";
 "syncErrorNotConnected" = "Not connected to user.";
 "syncErrorUserRejected" = "User rejected the exchange.";
@@ -158,6 +185,10 @@
 "notificationsEnabled" = "Notifications";
 "dailyReminderEnabled" = "Remind me to write stories";
 "reminderTime" = "Reminder time";
+"memoryReminderEnabled" = "Notify me about interesting memories";
+"memoryReminderFrequency" = "No more than once a week";
+"memoryNotificationTitle" = "Time to remember ✨";
+"memoryNotificationBody" = "You have some interesting memories to revisit";
 "notificationReminderTitles" = "How was your day? ✨|Don't forget to save this day|Your stories are waiting for you|How about writing a few lines?|Pssssss, feel like writing some stories?|Yay! It's story time!|";
 "notificationReminderBodies" = "Even a few words can become a memory you'll cherish later|The best stories are written while the feelings are still fresh|Take a minute to save something important|The Bible wasn't written in a day either|I'm sure there's something from today worth writing about|Imagine how wonderful it will be to look back on today in 5 years|Let's write a letter to our future selves";
 "notificationPromptTitle" = "Would you like reminders to write your stories?";
@@ -166,3 +197,31 @@
 "notNow" = "Not now";
 "notificationDeniedMessage" = "Notifications are disabled in system settings. Enable them to receive reminders.";
 "notificationOpenSettings" = "OPEN SETTINGS";
+
+"cloudAndBackups" = "Cloud & backups";
+"backupError" = "Error";
+"backupLastSync" = "Last successful sync";
+"backupNoSync" = "No successful sync yet";
+"backupRetrySync" = "Sync again";
+"backupSyncing" = "Syncing…";
+"backupSyncFailed" = "Sync failed";
+"backupSyncSucceeded" = "Successful";
+"backupNoStatus" = "No status yet";
+"backupsTitle" = "Backups";
+"backupDescription" = "We save backups of all your stories and friends on this device every 2 days. For extra peace of mind, you can also save them anywhere you like.";
+"backupCreate" = "Create backup";
+"backupImport" = "Import backup";
+"backupImportSuccessTitle" = "Backup imported";
+"backupImportSuccessMessage" = "The backup was imported successfully. You can now restore it.";
+"backupEmpty" = "No backups yet";
+"backupStories" = "Number of stories";
+"backupFriends" = "Number of friends";
+"backupDownload" = "Download";
+"backupRestore" = "Restore";
+"restoreConflicts" = "Matching records found";
+"restoreReplace" = "Replace";
+"restoreSkip" = "Skip";
+"restoreConflictDescription" = "Replace existing records with the backup or skip them? New records will be added.";
+"restoreComplete" = "Backup restored";
+"restoreInvalid" = "The backup file is damaged or unavailable.";
+"restoreSyncBusy" = "Wait for sync to finish and try again.";

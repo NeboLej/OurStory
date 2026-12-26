@@ -12,6 +12,7 @@ enum ScreenType: Identifiable, Hashable {
     case home, note(Note?), friendList, friend(Friend), newFriend, setting, editProfile, notes(title: String?, filter: NoteFilter, isShowFriendsList: Binding<Bool>)
     case log, onboarding, calendar, search, helpList, help(Help), notificationSettings
     case syncProgress(SyncProgressConfig)
+    case cloudBackups, memories
     
     var id: String {
         switch self {
@@ -31,6 +32,8 @@ enum ScreenType: Identifiable, Hashable {
         case .help(let help): "help_\(help.id)"
         case .syncProgress: "syncProgress"
         case .notificationSettings: "notificationSettings"
+        case .cloudBackups: "cloudBackups"
+        case .memories: "memories"
         }
     }
     
@@ -56,6 +59,8 @@ enum ScreenType: Identifiable, Hashable {
         case (.helpList, .helpList): true
         case (.syncProgress, .syncProgress): true
         case (.notificationSettings, .notificationSettings): true
+        case (.cloudBackups, .cloudBackups): true
+        case (.memories, .memories): true
         default: false
         }
     }
@@ -115,12 +120,15 @@ final class ScreenBuilder {
         case .onboarding: OnboardingScreen(store: OnboardingScreenStore(appStore: appStore))
         case .calendar: CalendarScreen(store: CalendarScreenStore(appStore: appStore), screenBuilder: self)
         case .search: SearchScreen(store: SearchScreenStore(appStore: appStore), screenBuilder: self)
+        case .memories: MemoriesScreen(store: MemoriesScreenStore(appStore: appStore, memoriesService: repositories.memoriesService), screenBuilder: self)
         case .helpList: HelpListScreen()
         case .help(let help): HelpScreen(help: help)
         case .syncProgress(let config):
             SyncProgressScreen(store: SyncProgressStore(appStore: appStore, config: config))
         case .notificationSettings:
             NotificationScreen(store: NotificationScreenStore(appStore: appStore))
+        case .cloudBackups:
+            CloudBackupScreen(store: CloudBackupScreenStore(appStore: appStore))
         }
     }
     

@@ -11,13 +11,15 @@ struct HomeScreenState {
     
     var selectedNotes: [Note]
     var selectedDate: Date
-    var isSyncing: Bool
+    var cloudSyncState: CloudSyncState
     var emptyStateText: String
+    var hasMemories: Bool
     
-    init(selectedNotes: [Note], selectedDate: Date, isSyncing: Bool, emptyStateText: String) {
+    init(selectedNotes: [Note], selectedDate: Date, cloudSyncState: CloudSyncState, emptyStateText: String, hasMemories: Bool) {
         self.selectedNotes = selectedNotes
         self.selectedDate = selectedDate
-        self.isSyncing = isSyncing
+        self.cloudSyncState = cloudSyncState
         self.emptyStateText = emptyStateText
+        self.hasMemories = hasMemories
     }
 }

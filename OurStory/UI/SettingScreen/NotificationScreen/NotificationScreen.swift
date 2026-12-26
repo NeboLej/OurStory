@@ -32,6 +32,8 @@ struct NotificationScreen: View {
                     separator()
                     dailyReminderRow()
                     separator()
+                    memoryReminderRow()
+                    separator()
                 }
                 .padding(.horizontal, 12)
                 .padding(.top, store.state.isSystemDenied ? 20 : 32)
@@ -155,6 +157,33 @@ struct NotificationScreen: View {
         }
     }
     
+    @ViewBuilder
+    private func memoryReminderRow() -> some View {
+        let enabled = store.state.notificationsEnabled
+        HStack(spacing: 12) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(enabled ? .textMulticolor.opacity(0.7) : .textMulticolor.opacity(0.25))
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L10n.memoryReminderEnabled)
+                    .font(.myRegular(size: 16))
+                Text(L10n.memoryReminderFrequency)
+                    .font(.myRegular(size: 13))
+                    .opacity(0.6)
+            }
+            .foregroundStyle(enabled ? .textMulticolor : .textMulticolor.opacity(0.35))
+            Spacer()
+            Toggle("", isOn: Binding(
+                get: { store.state.memoryReminderEnabled },
+                set: { store.send(.toggleMemoryReminder($0)) }
+            ))
+            .labelsHidden()
+            .tint(.myPrimary)
+            .disabled(!enabled)
+        }
+    }
+
     @ViewBuilder
     private func reminderTimeRow() -> some View {
         let isActive = store.state.notificationsEnabled && store.state.dailyReminderEnabled

@@ -27,7 +27,6 @@ struct SettingScreen: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // MARK: - Шапка профиля
                 profileHeader()
                 
                 Rectangle()
@@ -39,6 +38,13 @@ struct SettingScreen: View {
                 settingsList()
                 
                 Spacer()
+
+                if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                    Text(verbatim: version)
+                        .font(.myRegular(size: 12))
+                        .foregroundStyle(.textMulticolor.opacity(0.5))
+                        .padding(.bottom, 16)
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -84,6 +90,14 @@ struct SettingScreen: View {
         .padding(.bottom, 28)
     }
     
+    private var showsLogs: Bool {
+        #if DEBUG
+        true
+        #else
+        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }
+
     // MARK: - Список настроек
     @ViewBuilder
     private func settingsList() -> some View {
@@ -97,16 +111,18 @@ struct SettingScreen: View {
                 store.send(.toNotificationSettings)
             }
             
-            settingsRow(icon: "icloud.and.arrow.down", title: L10n.icloudSync) {
-                store.send(.syncFromCloud)
+            settingsRow(icon: "icloud.and.arrow.down", title: L10n.cloudAndBackups) {
+                store.send(.toCloudBackups)
             }
             
             settingsRow(icon: "questionmark.circle", title: L10n.help) {
                 store.send(.toHelpListScreen)
             }
             
-            settingsRow(icon: "note", title: L10n.logs) {
-                store.send(.toLogScreen)
+            if showsLogs {
+                settingsRow(icon: "note", title: L10n.logs) {
+                    store.send(.toLogScreen)
+                }
             }
             
         }
@@ -324,5 +340,6 @@ struct SettingScreen: View {
 #Preview {
     NavigationStack {
         ScreenBuilder.previewBuilder.getScreen(type: .setting)
+            .environment(ThemeManager.shared)
     }
 }

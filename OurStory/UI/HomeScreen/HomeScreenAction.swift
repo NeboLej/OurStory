@@ -13,5 +13,6 @@ enum HomeScreenAction {
     case toSettings
     case toCalendar
     case toSearch
+    case toMemories
     case swipeDate(days: Int)
 }

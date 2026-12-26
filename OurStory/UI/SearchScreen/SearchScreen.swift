@@ -99,6 +99,7 @@ struct SearchScreen: View {
                     .font(.system(size: 16))
                 
                 TextField(L10n.searchStories, text: $searchText)
+                    .characterLimit(500, text: $searchText)
                     .font(.myRegular(size: 16))
                     .foregroundStyle(.textMulticolor)
                     .autocorrectionDisabled()
